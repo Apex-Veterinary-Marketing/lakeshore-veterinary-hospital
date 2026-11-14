@@ -10,6 +10,7 @@
 //     review-platform links, Paws Down the feedback form; × closes
 //   - floating badge: review HTML from the agency Google widget API (live custom code)
 import { getSiteInfo } from "../lib/data/site";
+import GfEmbed from "./GfEmbed.astro";
 import { phoneHref } from "../lib/utils/phone";
 
 const site = await getSiteInfo();
@@ -166,22 +167,11 @@ const tel = phoneHref(site);
 <div class="rm-options-description-2 small">Leave a review on <strong>Yelp →</strong></div></a></div></div></div></div>
 <div class="rm-content-3 _3">
 <div class="rm-content-wrapper-2">
-<div class="w-form">
-<form id="wf-form-Reputation-Management" name="wf-form-Reputation-Management" data-name="Reputation Management" method="get" data-mailto-form data-subject="How did we do? (website)">
 <div class="rm-modal-header-3">
 <h2 class="rm-title-2">What Can We Improve?</h2>
 <div class="rm-tagline-2">Please tell us what we can improve. We love to hear from our clients. Please let us know if there are any areas that you think we could improve upon.</div></div>
-<div class="rm-form-flex">
-<div class="rm-form-column">
-<div class="field-group"><input class="text-field w-input" maxlength="256" name="Name" data-name="Name" placeholder="Name" type="text" id="rm-Name" required="" /></div>
-<div class="field-group"><input class="text-field w-input" maxlength="256" name="Phone-Number" data-name="Phone Number" placeholder="Phone Number" type="text" id="rm-Phone-Number" required="" /></div>
-<div class="field-group"><input class="text-field w-input" maxlength="256" name="Email" data-name="Email" placeholder="Email" type="email" id="rm-Email" required="" /></div></div>
-<div class="rm-form-column">
-<div class="field-group"><textarea id="rm-Message" name="Message" maxlength="5000" data-name="Message" placeholder="Message" class="textarea w-input"></textarea></div><input type="submit" data-wait="Please wait..." class="submit w-button" value="Submit" /></div></div></form>
-<div class="success-message w-form-done">
-<div>Thank you! Your submission has been received!</div></div>
-<div class="error-message w-form-fail">
-<div>Oops! Something went wrong while submitting the form.</div></div></div></div></div></div>
+{/* Gravity Forms 868 (replaces the Webflow "Reputation Management" form). */}
+<GfEmbed id={868} title="What can we improve?" height={420} /></div></div></div>
 <div class="close-2">×</div></div></div>
 <div class="rm-elements">
 <a href="#" class="rm-trigger w-button">How Did We Do ?</a></div></div>

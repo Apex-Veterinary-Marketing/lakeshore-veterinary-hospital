@@ -4,6 +4,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { phoneHref } from "../lib/utils/phone";
 import { getSiteInfo } from "../lib/data/site";
+import GfEmbed from "../components/GfEmbed.astro";
 import WfLocationSection from "../components/WfLocationSection.astro";
 
 const site = await getSiteInfo();
@@ -242,32 +243,10 @@ const tel = phoneHref(site);
 {/* Live: the HomeVet contact modal sits after the footer (opened by the Contact Us / Request In-home Service buttons). */}
 <div class="modal-wrapper homevet">
 <div class="modal">
-<div class="w-form">
-<form data-mailto-form="" id="wf-form-HomeVet-Service-Request" name="wf-form-HomeVet-Service-Request" data-name="HomeVet Service Request" method="get">
 <h2 class="section-title section-title-center section-title-blue">
 <span class="section-title-small">Request</span> In-home Service</h2>
-<div class="form-flex">
-<div class="form-group">
-<label for="name">Name</label>
-<input class="input-field w-input" maxlength="256" name="name" data-name="Name" placeholder="" type="text" id="name" /></div>
-<div class="form-group">
-<label for="Phone">Phone</label>
-<input class="input-field w-input" maxlength="256" name="Phone" data-name="Phone" placeholder="" type="text" id="Phone" /></div>
-<div class="form-group">
-<label for="email">Email</label>
-<input class="input-field w-input" maxlength="256" name="email" data-name="Email" placeholder="" type="email" id="email" required="" /></div>
-<div class="form-group">
-<label for="Address-2">Address</label>
-<input class="input-field w-input" maxlength="256" name="Address-2" data-name="Address 2" placeholder="" type="text" id="Address-2" /></div>
-<div class="form-group full-width">
-<label for="Message">Message</label>
-<textarea data-name="Message" maxlength="5000" id="Message" name="Message" placeholder="" class="input-field w-input"></textarea></div></div>
-<div class="cta-wrapper cta-wrapper-center">
-<input type="submit" data-wait="Please wait..." class="button w-button" value="Submit" /></div></form>
-<div class="w-form-done">
-<div>Thank you! Your submission has been received!</div></div>
-<div class="w-form-fail">
-<div>Oops! Something went wrong while submitting the form.</div></div></div>
+{/* Gravity Forms 870 (replaces the Webflow "HomeVet Service Request" form). */}
+<GfEmbed id={870} title="Request in-home service" height={700} />
 <div class="modal-close-button">X</div></div></div>
 </Fragment>
 </BaseLayout>
