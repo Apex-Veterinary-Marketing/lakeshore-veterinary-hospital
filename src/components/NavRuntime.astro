@@ -1,0 +1,129 @@
+---
+// Runtime for every Webflow navbar on the page ([data-header]): replaces
+// webflow.js / IX2 for
+//   - "w-nav": collapses into the menu button at ≤991px (data-collapse="medium");
+//     the menu slides down inside .w-nav-overlay (400ms ease)
+//   - dropdowns (also nested) open on click (data-hover="false")
+//   - IX2 "Navbar SlideIn/SlideOut": the HomeVet bar under the nav fades in on
+//     scroll down and out on scroll up (data-slide="inverted": the other way
+//     round; data-slide="static": always shown, no interaction on that page)
+//   - w--current on links to the current page
+---
+
+<script>
+  // Current-page links (webflow.js adds w--current at runtime).
+  {
+    const trim = (p: string) => (p.endsWith("/") && p.length > 1 ? p.slice(0, -1) : p);
+    const here = trim(location.pathname);
+    document.querySelectorAll<HTMLAnchorElement>(".navbar a[href], .footer a[href]").forEach((a) => {
+      const href = a.getAttribute("href")!;
+      if (href.startsWith("/") && trim(href) === here) {
+        a.classList.add("w--current");
+        a.setAttribute("aria-current", "page");
+      }
+    });
+  }
+  document.querySelectorAll<HTMLElement>("[data-header]").forEach((header) => {
+    // Dropdowns (click to toggle, data-hover="false"). Nested dropdowns stay open
+    // while a child is open; opening one closes every dropdown not containing it.
+    const dropdowns = [...header.querySelectorAll<HTMLElement>(".w-dropdown")];
+    const setOpen = (dd: HTMLElement, open: boolean) => {
+      const toggle = dd.querySelector<HTMLElement>(":scope > .w-dropdown-toggle");
+      toggle?.classList.toggle("w--open", open);
+      toggle?.setAttribute("aria-expanded", String(open));
+      dd.querySelector(":scope > .w-dropdown-list")?.classList.toggle("w--open", open);
+      dd.style.zIndex = open ? "901" : "";
+    };
+    const closeAll = (keep?: Element) => dropdowns.forEach((dd) => { if (!keep || !dd.contains(keep)) setOpen(dd, false); });
+    dropdowns.forEach((dd) => {
+      const toggle = dd.querySelector<HTMLElement>(":scope > .w-dropdown-toggle")!;
+      const flip = () => {
+        const open = !toggle.classList.contains("w--open");
+        closeAll(dd);
+        setOpen(dd, open);
+        if (!open) dd.querySelectorAll<HTMLElement>(".w-dropdown").forEach((c) => setOpen(c, false));
+      };
+      toggle.addEventListener("click", (e) => { e.stopPropagation(); flip(); });
+      toggle.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    });
+    document.addEventListener("click", (e) => { if (!header.contains(e.target as Node)) closeAll(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+
+    // Mobile menu (webflow.js w-nav): the menu moves into .w-nav-overlay and
+    // slides down from under the bar (400ms ease).
+    const btn = header.querySelector<HTMLElement>("[data-nav-button]");
+    const menu = header.querySelector<HTMLElement>("[data-nav-menu]");
+    const overlay = header.querySelector<HTMLElement>("[data-nav-overlay]");
+    if (btn && menu && overlay) {
+    const home = menu.parentElement!;
+    const anchor = menu.nextElementSibling;
+    const navClasses = (on: boolean) => {
+      menu.querySelectorAll(".w-nav-link").forEach((l) => l.classList.toggle("w--nav-link-open", on));
+      menu.querySelectorAll(".w-dropdown").forEach((d) => d.classList.toggle("w--nav-dropdown-open", on));
+      menu.querySelectorAll(".w-dropdown > .w-dropdown-toggle").forEach((d) => d.classList.toggle("w--nav-dropdown-toggle-open", on));
+      menu.querySelectorAll(".w-dropdown > .w-dropdown-list").forEach((d) => d.classList.toggle("w--nav-dropdown-list-open", on));
+    };
+    const setMenu = (open: boolean) => {
+      btn.classList.toggle("w--open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        overlay.appendChild(menu);
+        menu.setAttribute("data-nav-menu-open", "");
+        navClasses(true);
+        overlay.style.display = "block";
+        overlay.style.height = document.documentElement.scrollHeight + "px";
+        menu.style.transition = "none";
+        menu.style.transform = `translateY(-${menu.offsetHeight}px)`;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          menu.style.transition = "transform var(--motion-duration-nav) var(--motion-ease-webflow)";
+          menu.style.transform = "translateY(0)";
+        }));
+      } else {
+        closeAll();
+        menu.removeAttribute("data-nav-menu-open");
+        menu.style.transform = "";
+        menu.style.transition = "";
+        navClasses(false);
+        home.insertBefore(menu, anchor);
+        overlay.style.display = "";
+        overlay.style.height = "";
+      }
+    };
+    btn.addEventListener("click", () => setMenu(!btn.classList.contains("w--open")));
+    btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setMenu(!btn.classList.contains("w--open")); } });
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) setMenu(false); });
+    matchMedia("(min-width: 992px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+    }
+
+    // IX2 Navbar SlideIn (page scroll down) / SlideOut (page scroll up).
+    const slide = header.querySelector<HTMLElement>(".navbar-slidein");
+    const mode = header.dataset.slide ?? "scroll";
+    if (slide && mode === "static") {
+      slide.style.display = "";
+      slide.style.opacity = "";
+    } else if (slide) {
+      let lastY = scrollY;
+      let shown = false;
+      let hideTimer = 0;
+      slide.style.display = "none";
+      slide.style.opacity = "0";
+      slide.style.transition = "opacity var(--motion-duration-slide) var(--motion-ease-webflow)";
+      addEventListener("scroll", () => {
+        const down = (scrollY > lastY) !== (mode === "inverted");
+        lastY = scrollY;
+        if (down && !shown) {
+          shown = true;
+          clearTimeout(hideTimer);
+          slide.style.display = "flex";
+          slide.style.transitionTimingFunction = "ease-in";
+          requestAnimationFrame(() => { slide.style.opacity = "1"; });
+        } else if (!down && shown) {
+          shown = false;
+          slide.style.transitionTimingFunction = "";
+          slide.style.opacity = "0";
+          hideTimer = window.setTimeout(() => { slide.style.display = "none"; }, 500);
+        }
+      }, { passive: true });
+    }
+  });
+</script>

@@ -1,169 +1,255 @@
 ---
-// Generalized from the real V2 Webflow export's footer.html: accordion
-// columns (native <details>/<summary>, zero JS) that collapse only on
-// mobile.
+// Sitewide footer: exact replica of the live lakeshorevetandpetlodge.com Webflow
+// footer block — link columns, mobile callbar, bottom bar, the "How did we do?"
+// review popup (.rm-widget), the hidden Platelet Rich Plasma offer and the
+// floating Google reviews badge. Styles: styles/site.css.
 //
-// Restructured 2026-09-17 back toward the real export's actual 5-column
-// layout (About us / Services / Dental Care / Surgery / Resources) —
-// previously Skeleton had generalized Dental/Surgery away into one
-// dynamic "Services" column (see git history); direct instruction to
-// restore the dedicated per-category columns. Dental/Surgery are matched
-// by category id ("dental"/"surgery" — Skeleton's own example category
-// slugs, the same ones services-categories/[slug].astro already routes
-// on) rather than hardcoded names, and each column disappears gracefully
-// if a client doesn't have that category (getServiceCategoryBySlug
-// returns undefined) — same "only render what's configured" pattern as
-// ReputationWidget's review links. "Services" (general) lists every
-// service NOT in Dental or Surgery, so a client's Wellness Care (or any
-// future third category) still surfaces somewhere.
-//
-// About Us column also absorbed what used to be its own "Follow Us"
-// column — logo, ~160-char footerAbout blurb, the existing About Us
-// links, then the social icons — direct instruction, freeing up the
-// column slot the Dental/Surgery split needed.
+// Behaviour re-implemented from webflow.js / IX2 (script below):
+//   - footer dropdowns (Dental Care, Surgery) open on click
+//   - .rm-trigger opens the review popup (IX2 "RM Open"); Paws Up shows the
+//     review-platform links, Paws Down the feedback form; × closes
+//   - floating badge: review HTML from the agency Google widget API (live custom code)
 import { getSiteInfo } from "../lib/data/site";
-import { getServiceCategoryBySlug } from "../lib/data/serviceCategories";
-import { getAllServices, getServicesByCategory } from "../lib/data/services";
-import { getAllSocialLinks } from "../lib/data/socialLinks";
-import { SOCIAL_ICON_CLASSES, SOCIAL_LABELS } from "../lib/icons/social";
-import { BLOG_BASE } from "../lib/data/blog";
-import ReviewsBand from "./ReviewsBand.astro";
+import { phoneHref } from "../lib/utils/phone";
 
 const site = await getSiteInfo();
-const socialLinks = await getAllSocialLinks();
-const year = new Date().getFullYear();
-
-const DEDICATED_CATEGORY_IDS = ["dental", "surgery"];
-const [dentalCategory, surgeryCategory] = await Promise.all(
-  DEDICATED_CATEGORY_IDS.map((id) => getServiceCategoryBySlug(id))
-);
-const [dentalServices, surgeryServices, allServices] = await Promise.all([
-  dentalCategory ? getServicesByCategory("dental") : Promise.resolve([]),
-  surgeryCategory ? getServicesByCategory("surgery") : Promise.resolve([]),
-  getAllServices(),
-]);
-const generalServices = allServices.filter(
-  (service) => !service.data.serviceCategory.some((ref) => DEDICATED_CATEGORY_IDS.includes(ref.id))
-);
+const tel = phoneHref(site);
 ---
 
-<footer class="footer">
-  {/* Fixed-position floating pill (desktop only) — not in-flow footer content, see ReviewsBand.astro. */}
-  <ReviewsBand />
+<div class="footer" data-footer>
+<div class="container narrow-container w-container">
+<div class="footer-flex-container">
+<div class="footer-column">
+<h2 class="footer-heading">About Us</h2>
+<a href="/meet-our-team" class="footer-link">Meet Our Team</a>
+<a href="#" class="footer-link">Our Rescue Support</a>
+<a href="/homevet-services" class="footer-link">In-Home Veterinary Services</a>
+<a href="/gallery" class="footer-link">Gallery</a>
+<a href="/blog" class="footer-link">Our Blog</a>
+<a href="/payment-options" class="footer-link">Payment Options</a>
+<a href="#" target="_blank" class="button footer-book-button rm-trigger w-button">How Did We Do?</a></div>
+<div class="footer-column">
+<h2 class="footer-heading">Services</h2>
+<a href="/services/pet-wellness-exams-in-mandeville" class="footer-link">Wellness Exam</a>
+<a href="/wellness-plan" class="footer-link">Wellness Plan</a>
+<a href="/services/pet-vaccinations-in-mandeville" class="footer-link">Vaccinations</a>
+<a href="/services/pet-digital-radiology-in-mandeville" class="footer-link">Digital Radiology</a>
+<a href="/services/pet-ultrasounds-in-mandeville" class="footer-link">Ultrasounds</a>
+<div class="dropdown-second-level w-dropdown">
+<div class="footer-link w-dropdown-toggle" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false">
+<div class="icon w-icon-dropdown-toggle" aria-hidden="true"></div>
+<div>Dental Care</div></div>
+<nav class="footer-dropdown-list w-dropdown-list">
+<a href="/services/dental-care/dental-cleanings-in-mandeville" class="footer-dropdown-link-2 w-dropdown-link">Dental Cleanings</a>
+<a href="/services/dental-care/pet-dental-teeth-extractions-in-mandeville" class="footer-dropdown-link-2 w-dropdown-link">Teeth Extractions</a></nav></div>
+<a href="/surgery/spay-neuter-in-mandeville" class="footer-link">Spay <span class="and-text">&amp;</span> Neuter</a>
+<div class="dropdown-second-level w-dropdown">
+<div class="footer-link w-dropdown-toggle" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false">
+<div class="icon w-icon-dropdown-toggle" aria-hidden="true"></div>
+<div>Surgery</div></div>
+<nav class="footer-dropdown-list w-dropdown-list">
+<a href="/surgery/pet-dental-surgery-in-mandeville" class="footer-dropdown-link-2 w-dropdown-link">Dental Surgery</a>
+<a href="/surgery/pet-soft-tissue-surgery-in-mandeville" class="footer-dropdown-link-2 w-dropdown-link">Ear Surgery</a>
+<div class="dropdown-second-level w-dropdown">
+<div class="footer-dropdown-link-2 w-dropdown-toggle" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false">
+<div class="icon w-icon-dropdown-toggle" aria-hidden="true"></div>
+<div>Surgery</div></div>
+<nav class="footer-dropdown-list w-dropdown-list">
+<a href="/surgery/pet-fho-surgery-in-mandeville" class="footer-dropdown-link-2 w-dropdown-link">FHO Surgery</a>
+<a href="/surgery/pet-acl-repair-in-mandeville" class="footer-dropdown-link-2 w-dropdown-link">ACL Repair</a></nav></div></nav></div>
+<a href="/services/pet-diagnostic-lab-in-mandeville" class="footer-link">Diagnostic Lab</a>
+<a href="/services/pet-nutritional-counseling-mandeville" class="footer-link">Nutritional Counseling</a>
+<a href="/services/chronic-pet-care-management-in-mandeville" class="footer-link">Chronic Care Management</a>
+<a href="/services/pet-senior-care-in-mandeville" class="footer-link">Senior Care</a>
+<a href="/services/exotic-pets" class="footer-link">EXOTIC PETS</a></div>
+<div class="footer-column">
+<h2 class="footer-heading">Overview</h2>
+<a href="/pet-boarding" class="footer-link">Pet Boarding</a>
+<a href="/client-services" class="footer-link">Client Services &amp; Forms</a>
+<a href="/prescription-access" class="footer-link">Prescription Access</a>
+<a href="/contact-us" class="footer-link">Contact Us</a></div>
+<div class="footer-column footer-column-last">
+<a href="https://www.petly.com" target="_blank" class="button footer-book-button w-button">Login To Your Account</a>
+<a href="/prescription-access" class="button footer-book-button w-button">Prescription Access</a>
+<a href="https://goo.gl/maps/At9RPQe5cy512ypc6" target="_blank" class="footer-link footer-link-with-icon mt-1 w-inline-block">
+<div>155 Moores Rd.<br />Mandeville, LA 70471</div>
+<img src="/images/site/pin.svg" loading="lazy" alt="" class="button-icon" /></a>
+<a href={tel} class="footer-link footer-link-with-icon w-inline-block">
+<div>{site.phoneNumber}</div>
+<img src="/images/site/icon-phone-white.svg" loading="lazy" alt="Call" class="button-icon" /></a>
+<div id="office-hours" class="footer-link footer-link-with-icon">
+<img src="/images/site/clock-circular-outline.svg" loading="lazy" alt="" class="button-icon" />
+<div>Mon - Fri<br />‍<strong>8:00 AM - 5:00 PM</strong>‍</div>
+<div class="mt-1">Saturday<br />8:00 AM - 1:00 Pm</div>
+<div class="mt-1">Sunday: Closed</div></div></div></div></div>
+<div class="footer-logos-wrapper">
+<a href="/contact-us" class="footer-logo-link w-inline-block">
+<img src="/images/site/lakeshore-logo-white.svg" alt="Lakeshore Veterinary Hospital Logo" class="footer-image" /></a>
+<a href="/homevet-services" class="footer-logo-link w-inline-block">
+<img src="/images/site/homvet-logo-new-white.svg" alt="HomeVet - From Our Door Yours" class="footer-image" /></a></div>
+<div class="social-links">
+<a href="https://www.facebook.com/Lakeshorevet/" target="_blank" class="social-link-block w-inline-block">
+<img src="/images/site/icon-social-facebook-white.svg" loading="lazy" alt="facebook" class="social-icon-image" /></a>
+<a href="https://www.yelp.com/biz/lakeshore-veterinary-hospital-and-pet-lodge-mandeville" target="_blank" class="social-link-block w-inline-block">
+<img src="/images/site/icon-social-yelp-white.svg" loading="lazy" alt="Yelp" class="social-icon-image" /></a>
+<a href="https://goo.gl/maps/At9RPQe5cy512ypc6" target="_blank" class="social-link-block w-inline-block">
+<img src="/images/site/icon-social-google-white.svg" loading="lazy" alt="google" class="social-icon-image" /></a>
+<a href="https://www.instagram.com/lakeshoreveterinaryhospital/" target="_blank" class="social-link-block w-inline-block">
+<img src="/images/site/icon-social-instagram-white.svg" loading="lazy" alt="Instagram" class="social-icon-image" /></a></div>
+<div class="footer-callbar">
+<a href="#office-hours" class="footer-callbar-link-block w-inline-block">
+<img src="/images/site/icon-clock.svg" loading="lazy" alt="" class="footer-callbar-icon" />
+<div class="footer-callbar-text">Office <br />Hours</div></a>
+<a href="/meet-our-team" class="footer-callbar-link-block w-inline-block">
+<img src="/images/site/icon-doctor.svg" loading="lazy" alt="" class="footer-callbar-icon" />
+<div class="footer-callbar-text">Our <br />Team</div></a>
+<a href={tel} class="footer-callbar-link-block call-block w-inline-block">
+<img src="/images/site/icon-phone-white.svg" loading="lazy" alt="Call" class="footer-callbar-icon call-icon" /></a>
+<a href="/homevet-services" class="footer-callbar-link-block w-inline-block">
+<img src="/images/site/icon-placeholder.svg" loading="lazy" alt="" class="footer-callbar-icon" />
+<div class="footer-callbar-text">HomeVet<br />Services</div></a>
+<div class="footer-callbar-link-block"></div></div>
+<div class="footer-bottom">
+<div class="container w-container">
+<div>© LAKESHORE VETERINARY HOSPITAL 2021</div>
+<div>
+<div class="inline-text-block">MADE WITH LOVE</div>
+<img src="/images/site/paw-icon.svg" width="29" alt="" class="footer-made-with-love-icon" />
+<a href="https://www.apexveterinarymarketing.com/contact-us" target="_blank" class="inline-text-block w-inline-block">
+<div class="inline-text-block footer-link">BY VETERINARY MARKETING</div></a></div></div></div>
+<div class="rm-widget">
+<div class="rm-wrapper main">
+<div class="rm-modal-copy main exterior">
+<img loading="eager" src="/images/site/puppy-1.png" alt="" class="rm-pet-2 neutral" />
+<img loading="eager" src="/images/site/puppy-neutral.png" alt="Pug" class="rm-pet-2 happy" />
+<img loading="eager" src="/images/site/puppy-sad.png" alt="Sad Pug" class="rm-pet-2 sad" />
+<div class="rm-modal-wrapper-3">
+<div class="rm-content-3 _1">
+<div class="rm-content-wrapper-2">
+<div class="rm-modal-header-3">
+<h2 class="rm-title-2">Tell us how we are doing?</h2></div>
+<div class="rm-options-flex-2">
+<div class="rm-options-column-half">
+<a href="#" class="rm-options-link-block like w-inline-block">
+<img loading="lazy" src="/images/site/paw-like.svg" alt="" class="rm-options-image" />
+<div class="rm-options-description-2">Paws Up</div>
+<img loading="lazy" src="/images/site/602f6bebeee201330713e806_like-hand.svg" alt="" class="rm-option-deco-6" />
+<img loading="lazy" src="/images/site/602f6bebeee2018fb913e808_like-heart.svg" alt="" class="rm-option-deco-2" />
+<img loading="lazy" src="/images/site/602f6bebeee20173c113e804_like-star.svg" alt="" class="rm-option-deco-7" /></a></div>
+<div class="rm-options-column-half">
+<a href="#" class="rm-options-link-block dislike w-inline-block">
+<img loading="lazy" src="/images/site/602f6bebeee2014d0013e80a_paw-dislike.svg" alt="" class="rm-options-image rotated" />
+<img loading="lazy" src="/images/site/602f6bebeee20183b813e805_dislike-cross.svg" alt="" class="rm-option-deco-7" />
+<img loading="lazy" src="/images/site/602f6bebeee2017ab713e807_dislike-sad.svg" alt="" class="rm-option-deco-2" />
+<img loading="lazy" src="/images/site/602f6bebeee20154a013e809_dislike-hand.svg" alt="" class="rm-option-deco-6" />
+<div class="rm-options-description-2">Paws Down</div></a></div></div></div></div>
+<div class="rm-content-3 _2">
+<div class="rm-content-wrapper-2">
+<div class="rm-modal-header-3">
+<h2 class="rm-title-2">Thank You!</h2>
+<div class="rm-tagline-2">Can you please be more specific and leave us a review on your preferred platform.</div></div>
+<div class="rm-options-flex-2">
+<div class="rm-options-column-third">
+<a rel="me nofollow" href={site.googleReviewsLink} target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper">
+<img loading="lazy" src="/images/site/google-white.svg" alt="Google" class="rm-social-icon" /></div>
+<div class="rm-options-description-2 small">Leave a review on <strong>Google →</strong></div></a></div>
+<div class="rm-options-column-third">
+<a rel="me nofollow" href={site.facebookReviewsLink} target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper facebook">
+<img loading="lazy" src="/images/site/facebook-white.svg" alt="Facebook" class="rm-social-icon" /></div>
+<div class="rm-options-description-2 small">Leave a review on <strong>Facebook →</strong></div></a></div>
+<div class="rm-options-column-third">
+<a rel="me nofollow" href={site.yelpReviewLink} target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper yelp">
+<img loading="lazy" src="/images/site/yelp-white.svg" alt="Yelp" class="rm-social-icon" /></div>
+<div class="rm-options-description-2 small">Leave a review on <strong>Yelp →</strong></div></a></div></div></div></div>
+<div class="rm-content-3 _3">
+<div class="rm-content-wrapper-2">
+<div class="w-form">
+<form id="wf-form-Reputation-Management" name="wf-form-Reputation-Management" data-name="Reputation Management" method="get" data-mailto-form data-subject="How did we do? (website)">
+<div class="rm-modal-header-3">
+<h2 class="rm-title-2">What Can We Improve?</h2>
+<div class="rm-tagline-2">Please tell us what we can improve. We love to hear from our clients. Please let us know if there are any areas that you think we could improve upon.</div></div>
+<div class="rm-form-flex">
+<div class="rm-form-column">
+<div class="field-group"><input class="text-field w-input" maxlength="256" name="Name" data-name="Name" placeholder="Name" type="text" id="rm-Name" required="" /></div>
+<div class="field-group"><input class="text-field w-input" maxlength="256" name="Phone-Number" data-name="Phone Number" placeholder="Phone Number" type="text" id="rm-Phone-Number" required="" /></div>
+<div class="field-group"><input class="text-field w-input" maxlength="256" name="Email" data-name="Email" placeholder="Email" type="email" id="rm-Email" required="" /></div></div>
+<div class="rm-form-column">
+<div class="field-group"><textarea id="rm-Message" name="Message" maxlength="5000" data-name="Message" placeholder="Message" class="textarea w-input"></textarea></div><input type="submit" data-wait="Please wait..." class="submit w-button" value="Submit" /></div></div></form>
+<div class="success-message w-form-done">
+<div>Thank you! Your submission has been received!</div></div>
+<div class="error-message w-form-fail">
+<div>Oops! Something went wrong while submitting the form.</div></div></div></div></div></div>
+<div class="close-2">×</div></div></div>
+<div class="rm-elements">
+<a href="#" class="rm-trigger w-button">How Did We Do ?</a></div></div>
+<div class="special-offers video hide">
+<div class="div-block-10">
+<a href="/services/platelet-rich-plasma" class="text-block-7">Platelet Rich <br />Plasma</a></div>
+<img src="/images/site/RPC_2.png" loading="lazy" alt="" class="specials-dog horse" /></div>
+<a href="https://www.google.com/search?q=lakeshore+veterinary+hospital+155+Moores+Rd%2C+Mandeville%2C+LA+70471%2C+United+States&amp;sca_esv=2f058df75e11d83a&amp;sca_upv=1&amp;rlz=1C1ALOY_esDO1085DO1085&amp;ei=067pZoHaBYW9ptQP1MCDoQ0&amp;ved=0ahUKEwjBj_K-s8qIAxWFnokEHVTgINQQ4dUDCA8&amp;uact=5&amp;oq=lakeshore+veterinary+hospital+155+Moores+Rd%2C+Mandeville%2C+LA+70471%2C+United+States&amp;gs_lp=Egxnd3Mtd2l6LXNlcnAiUGxha2VzaG9yZSB2ZXRlcmluYXJ5IGhvc3BpdGFsIDE1NSBNb29yZXMgUmQsIE1hbmRldmlsbGUsIExBIDcwNDcxLCBVbml0ZWQgU3RhdGVzMgUQABiABDIFEAAYgAQyBRAAGIAEMgUQABiABDIFEAAYgAQyBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeSNm9AVCnqwFYlLcBcAF4AZABAJgBiwKgAYsCqgEDMi0xuAEDyAEA-AEB-AECmAICoAKeAsICChAAGLADGNYEGEfCAhMQLhiABBiwAxhDGMcBGIoFGK8BmAMAiAYBkAYJkgcFMS4wLjGgB84G&amp;sclient=gws-wiz-serp#lrd=0x86275b806914f95f:0x8b0f9532cb1749f0,3,,,," target="_blank" class="google-reviews-widget-2 w-inline-block">
+<img alt="Google" src="/images/site/google-icon.png" class="grw-google" />
+<div class="w-embed w-script">
+<div id="reviews-container"></div>
 
-  <div class="footer__grid">
-    <details class="footer__column footer__column--about" open>
-      <summary class="footer__column-title">About Us</summary>
-      <div class="footer__about">
-        {site.logoWhite || site.logoColor ? (
-          <img class="footer__logo" src={site.logoWhite || site.logoColor} alt={site.practiceName} />
-        ) : (
-          <span class="footer__logo-text">{site.practiceName}</span>
-        )}
-        {site.footerAbout && <p class="footer__about-text">{site.footerAbout}</p>}
-        <ul class="footer__link-list">
-          <li><a href="/meet-the-team">Meet the Team</a></li>
-          <li><button type="button" class="footer__link-button" data-modal-target="reputation-widget">How'd We Do?</button></li>
-          <li><a href="/photo-gallery">Photo Gallery</a></li>
-        </ul>
-        <div class="footer__social-icons">
-          {socialLinks.map((social) => (
-            <a
-              class="footer__social-icon"
-              href={social.data.link}
-              aria-label={SOCIAL_LABELS[social.data.icon]}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class={SOCIAL_ICON_CLASSES[social.data.icon]} aria-hidden="true"></i>
-            </a>
-          ))}
-        </div>
-      </div>
-    </details>
+</div>
+<div class="review-box-rating-2">4.8 ★★★★★</div>
+<div class="grw-text-2">Our Reviews</div></a>
+</div>
 
-    <details class="footer__column" open>
-      <summary class="footer__column-title">Services</summary>
-      <ul class="footer__link-list">
-        {generalServices.map((service) => (
-          <li><a href={`/services/${service.id}`}>{service.data.customName || service.data.name}</a></li>
-        ))}
-        <li><a href="/services"><strong>All Services</strong></a></li>
-      </ul>
-    </details>
+<script define:vars={{ gmbID: site.googleWidgetId }} is:inline>
+  // Live custom code: floating Google reviews badge content.
+  document.addEventListener("DOMContentLoaded", function () {
+    fetch("https://vetmarketing.googlewidget.com/api/reviews/" + gmbID)
+      .then(function (r) { return r.text(); })
+      .then(function (html) { var c = document.getElementById("reviews-container"); if (c) c.innerHTML = html; })
+      .catch(function (e) { console.error("Error fetching reviews:", e); });
+  });
+</script>
 
-    {dentalCategory && (
-      <details class="footer__column" open>
-        <summary class="footer__column-title">{dentalCategory.data.name}</summary>
-        <ul class="footer__link-list">
-          {dentalServices.map((service) => (
-            <li><a href={`/services/${service.id}`}>{service.data.customName || service.data.name}</a></li>
-          ))}
-        </ul>
-      </details>
-    )}
+<script>
+  const footer = document.querySelector<HTMLElement>("[data-footer]");
+  if (footer) {
+    // Footer dropdowns (click to toggle, data-hover="false").
+    footer.querySelectorAll<HTMLElement>(".w-dropdown > .w-dropdown-toggle").forEach((toggle) => {
+      const dd = toggle.parentElement!;
+      const flip = (e: Event) => {
+        e.stopPropagation();
+        const open = !toggle.classList.contains("w--open");
+        toggle.classList.toggle("w--open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        dd.querySelector(":scope > .w-dropdown-list")?.classList.toggle("w--open", open);
+        dd.style.zIndex = open ? "901" : "";
+      };
+      toggle.addEventListener("click", flip);
+      toggle.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(e); } });
+    });
+    document.addEventListener("click", (e) => {
+      footer.querySelectorAll(".w-dropdown").forEach((dd) => {
+        if (dd.contains(e.target as Node)) return;
+        dd.querySelector(":scope > .w-dropdown-toggle")?.classList.remove("w--open");
+        dd.querySelector(":scope > .w-dropdown-list")?.classList.remove("w--open");
+        (dd as HTMLElement).style.zIndex = "";
+      });
+    });
 
-    {surgeryCategory && (
-      <details class="footer__column" open>
-        <summary class="footer__column-title">{surgeryCategory.data.name}</summary>
-        <ul class="footer__link-list">
-          {surgeryServices.map((service) => (
-            <li><a href={`/services/${service.id}`}>{service.data.customName || service.data.name}</a></li>
-          ))}
-        </ul>
-      </details>
-    )}
-
-    <details class="footer__column" open>
-      <summary class="footer__column-title">Resources</summary>
-      <ul class="footer__link-list">
-        <li><a href="/faq">FAQs</a></li>
-        <li><a href="/online-forms">Online Forms</a></li>
-        <li><a href={BLOG_BASE}>Our Blog</a></li>
-        <li><a href="/privacy-policy">Privacy Policy</a></li>
-        <li><a href="/terms-of-use">Terms of Use</a></li>
-      </ul>
-    </details>
-  </div>
-
-  <div class="footer__bottom">
-    <p class="footer__copyright">&copy; {year} {site.practiceName}. All rights reserved.</p>
-    <a class="footer__signature" href="https://veterinarymarketing.com/" target="_blank" rel="noopener noreferrer">
-      Made with &hearts; by Veterinary Marketing
-    </a>
-  </div>
-</footer>
-
-<style>
-  .footer { background: var(--footer-bg); color: var(--footer-text); padding-block-start: var(--space-xl); }
-  .footer__grid { max-width: var(--container-max); margin-inline: auto; padding-inline: var(--space-md); display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-lg); }
-  .footer__column { border-block-end: 1px solid var(--footer-border); padding-block-end: var(--space-sm); }
-  .footer__column-title { font-weight: 600; font-size: var(--font-size-md); color: var(--footer-heading); cursor: default; padding-block: var(--space-xs); }
-  .footer__link-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-xs); margin-block-start: var(--space-sm); }
-  .footer__link-list a, .footer__link-button { color: inherit; text-decoration: none; background: none; border: 0; font: inherit; padding: 0; text-align: start; cursor: pointer; }
-  .footer__link-list a:hover, .footer__link-button:hover { text-decoration: underline; }
-
-  .footer__about { display: flex; flex-direction: column; gap: var(--space-sm); margin-block-start: var(--space-sm); }
-  .footer__logo { max-width: 9rem; max-height: 3rem; width: auto; height: auto; object-fit: contain; }
-  .footer__logo-text { font-weight: 700; font-size: 1.1rem; color: var(--footer-heading); }
-  .footer__about-text { margin: 0; font-size: var(--font-size-sm); opacity: 0.85; line-height: 1.5; }
-  .footer__about .footer__link-list { margin-block-start: 0; }
-
-  .footer__social-icons { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-  .footer__social-icon { color: inherit; display: inline-flex; font-size: 1.4rem; opacity: 0.85; }
-  .footer__social-icon:hover { opacity: 1; }
-
-  .footer__bottom { max-width: var(--container-max); margin-inline: auto; padding: var(--space-lg) var(--space-md); margin-block-start: var(--space-lg); border-block-start: 1px solid var(--footer-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); font-size: var(--font-size-sm); }
-  .footer__signature { color: inherit; opacity: 0.8; text-decoration: none; }
-
-  @media (min-width: 900px) {
-    .footer__column summary { pointer-events: none; }
-    .footer__column summary::marker,
-    .footer__column summary::-webkit-details-marker { display: none; content: ""; }
+    // "How did we do?" popup (IX2 RM Open / RM close): fades the overlay in/out
+    // (500ms) and starts on the first panel. The panels inside are run by the
+    // shared review-widget code in WebflowInteractions.astro.
+    const wrap = footer.querySelector<HTMLElement>(".rm-wrapper.main")!;
+    const fade = "opacity var(--motion-duration-slide) var(--motion-ease-webflow)";
+    wrap.style.transition = fade;
+    const open = (e: Event) => {
+      e.preventDefault();
+      (wrap.querySelector(".rm-modal-copy") as any)?.__rmReset?.();
+      wrap.style.opacity = "0";
+      wrap.style.display = "flex";
+      requestAnimationFrame(() => (wrap.style.opacity = "1"));
+    };
+    const close = () => { wrap.style.opacity = "0"; setTimeout(() => (wrap.style.display = "none"), 500); };
+    document.querySelectorAll(".rm-trigger").forEach((t) => t.addEventListener("click", open));
+    wrap.querySelector(".close-2")!.addEventListener("click", close);
   }
-
-  @media (max-width: 899px) {
-    .footer__grid { grid-template-columns: 1fr; }
-    .footer__column-title { cursor: pointer; }
-  }
-</style>
+</script>

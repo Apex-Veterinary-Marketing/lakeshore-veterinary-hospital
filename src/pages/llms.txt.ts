@@ -7,20 +7,13 @@
 // something this endpoint can generate; see Plan.md §8.
 import type { APIRoute } from "astro";
 import { getSiteInfo } from "../lib/data/site";
-import { getAllServiceCategories } from "../lib/data/serviceCategories";
-import { getAllServices } from "../lib/data/services";
-import { stripHtml } from "../lib/utils/stripHtml";
-import { BLOG_BASE } from "../lib/data/blog";
+import { servicePages } from "../data/servicePages";
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!;
   const url = (path: string) => new URL(path, base).href;
 
-  const [siteInfo, categories, services] = await Promise.all([
-    getSiteInfo(),
-    getAllServiceCategories(),
-    getAllServices(),
-  ]);
+  const siteInfo = await getSiteInfo();
 
   const lines: string[] = [];
   lines.push(`# ${siteInfo.practiceName}`);
@@ -35,27 +28,14 @@ export const GET: APIRoute = async ({ site }) => {
 
   lines.push("## Pages");
   lines.push(`- [Home](${url("/")})`);
-  lines.push(`- [Meet the Team](${url("/meet-the-team")})`);
-  lines.push(`- [Services](${url("/services")})`);
-  lines.push(`- [FAQ](${url("/faq")})`);
+  lines.push(`- [Meet Our Team](${url("/meet-our-team")})`);
   lines.push(`- [Contact](${url("/contact-us")})`);
-  lines.push(`- [Blog](${url(BLOG_BASE)})`);
+  lines.push(`- [Blog](${url("/blog")})`);
   lines.push("");
 
-  if (categories.length > 0) {
-    lines.push("## Services");
-    for (const category of categories) {
-      const inCategory = services.filter((s) => s.data.serviceCategory.some((ref) => ref.id === category.id));
-      if (inCategory.length === 0) continue;
-      lines.push(`### ${category.data.name}`);
-      for (const service of inCategory) {
-        const name = service.data.customName || service.data.name;
-        const summary = service.data.metaDescription || service.data.featuredText;
-        lines.push(`- [${name}](${url(`/services/${service.id}`)})${summary ? `: ${stripHtml(summary)}` : ""}`);
-      }
-    }
-    lines.push("");
-  }
+  lines.push("## Services");
+  for (const s of servicePages) lines.push(`- [${s.name}](${url(s.href)})`);
+  lines.push("");
 
   const body = lines.join("\n").trimEnd() + "\n";
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

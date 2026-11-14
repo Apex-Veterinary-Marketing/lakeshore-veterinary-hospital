@@ -63,4 +63,32 @@ export default defineConfig({
   // sitemap() lists every route; singleSitemap turns that into /sitemap.xml,
   // which robots.txt (src/pages/robots.txt.ts) points to.
   integrations: [sitemap(), singleSitemap],
+  // Old lakeshorevetandpetlodge.com (Webflow) URLs that don't carry over 1:1.
+  // These emit meta-refresh pages; public/_redirects serves the same as real 301s.
+  redirects: {
+    // Webflow published an empty page for every Staff Member and Staff Category
+    // item (the templates were never designed); the people are on Meet Our Team.
+    "/staff/bryli": "/meet-our-team",
+    "/staff/ella": "/meet-our-team",
+    "/staff/caitlin": "/meet-our-team",
+    "/staff/renee": "/meet-our-team",
+    "/staff/lauren": "/meet-our-team",
+    "/staff/katie-landry": "/meet-our-team",
+    "/staff/erica-fielding": "/meet-our-team",
+    "/staff-categories/pet": "/meet-our-team",
+    "/staff-categories/kennel-technicians": "/meet-our-team",
+    "/staff-categories/receptionists": "/meet-our-team",
+    "/staff-categories/veterinary-assistant": "/meet-our-team",
+    "/staff-categories/veterinary-technicians": "/meet-our-team",
+    // Former homepages, in the live sitemap until the client drafted them on
+    // 2026-11-13 (now 404 on Webflow).
+    // Webflow slugs with a double hyphen (the blog contract allows single hyphens only).
+    "/blog-posts/january--5-winter-care-tips-to-keep-your-pets-safe-and-comfortable": "/blog-posts/january-5-winter-care-tips-to-keep-your-pets-safe-and-comfortable",
+    "/blog-posts/january--common-pet-poisons-to-avoid-protect-your-pets": "/blog-posts/january-common-pet-poisons-to-avoid-protect-your-pets",
+    // Drafted on Webflow (404 there) but still linked from the HomeVet page's own
+    // nav; FHO is the first page under "Orthopedic Surgery" in the main menu.
+    "/surgery/orthopedic-surgery": "/surgery/pet-fho-surgery-in-mandeville",
+    "/old-home": "/",
+    "/home-copy": "/",
+  },
 });

@@ -1,31 +1,30 @@
 ---
-// With no published posts yet (a new site before its first automated post),
-// the page shows a "coming soon" note instead of an empty grid.
+// Our blog: exact replica of the live Webflow /blog page — the Blog Posts
+// collection list (Webflow's 100-item limit, no pagination), ordered like the
+// live list (Date newest first, then newest created).
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../../components/PageHeaderBanner.astro";
-import BlogGrid from "../../components/BlogGrid.astro";
-import { getAllPosts } from "../../lib/data/blog";
+import { getAllPosts, postHref } from "../../lib/data/blog";
+import { webflowDate, byWebflowListOrder } from "../../lib/utils/webflowDate";
 
-const posts = await getAllPosts();
+const posts = (await getAllPosts()).sort(byWebflowListOrder).slice(0, 100);
 ---
 
-<BaseLayout title="Our Blog" description="News and articles from our practice.">
-  <PageHeaderBanner heading="Our Blog" />
-  <div class="page-section">
-    {posts.length > 0 ? (
-      <BlogGrid posts={posts} />
-    ) : (
-      <div class="blog-coming-soon">
-        <h2 class="blog-coming-soon__heading">New articles coming soon</h2>
-        <p class="blog-coming-soon__text">We're putting together pet care tips and news from our team. Check back soon.</p>
-      </div>
-    )}
-  </div>
+<BaseLayout title="Our Veterinary Blog In Mandeville, LA" titleTemplate="full" description="Check Out Our Fun And Informative Blog. ">
+<div class="main-wrapper">
+<div class="page-header">
+<div class="container w-container">
+<img src="/images/site/lakeshore-icon-white.svg" loading="lazy" alt="" class="page-header-icon" />
+<h1 class="page-title">Our blog</h1></div></div>
+<div class="general-section">
+<div class="container w-container">
+<div class="w-dyn-list">
+<div role="list" class="blog-flex w-dyn-items">
+{posts.map((p) => (
+<div role="listitem" class="blog-item w-dyn-item">
+<img loading="lazy" alt={webflowDate(p.data.displayDate)} src={p.data.postThumbnail?.src} class="blog-thumbnail" />
+<h2 class="blog-title">{p.data.name}</h2>
+<div class="blog-summary">{p.data.postSummary}</div>
+<a href={postHref(p)} class="button-white-outline blog-button w-button">Read more</a></div>
+))}</div></div></div></div>
+</div>
 </BaseLayout>
-
-<style>
-  .page-section { max-width: var(--container-max); margin-inline: auto; padding: var(--space-xl) var(--space-md); }
-  .blog-coming-soon { max-width: var(--container-max-narrow); margin-inline: auto; padding: var(--space-xl) var(--space-lg); text-align: center; background: var(--solid-bg); border-radius: var(--radius-lg); }
-  .blog-coming-soon__heading { margin: 0 0 var(--space-sm); color: var(--heading); font-family: var(--font-heading); }
-  .blog-coming-soon__text { margin: 0; color: var(--text-muted); }
-</style>

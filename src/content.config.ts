@@ -25,6 +25,10 @@ const staff = defineCollection({
       image: image().optional(),
       bio: z.string().optional(), // rich text
       imageAltText: z.string().optional(),
+      shortName: z.string().optional(), // Webflow "Name Short" — what the team page shows
+      // Webflow "Category" (multi-reference to Staff Categories), by name, e.g.
+      // ["Veterinary Technicians", "Kennel Technicians"] — the team page groups by it
+      categories: z.array(z.string()).default([]),
     }),
   // NOTE: Staff's real Webflow schema is a strict subset of Doctors' — no
   // bioShort, no secondaryImage, no showOnHome. Don't assume the two are
@@ -97,6 +101,8 @@ const blog = defineCollection({
     z.object({
       name: z.string(), // post title (H1)
       pubDate: z.coerce.date(), // YYYY-MM-DD; a future date = scheduled (hidden until a build on/after it)
+      displayDate: z.coerce.date().optional(), // Webflow "Date" field — shown on the post header when set (live leaves it blank otherwise)
+      createdOn: z.coerce.date().optional(), // Webflow item creation time — tie-break for the /blog list order (Date desc, then newest created)
       draft: z.boolean().default(false), // true = never published, whatever the date
       titleTag: z.string().optional(), // SEO title (≤ 60 chars)
       metaDescription: z.string().optional(), // ≤ 160 chars
@@ -131,7 +137,7 @@ const testimonials = defineCollection({
 // src/lib/icons/social.ts's inline-SVG library rather than an image asset,
 // so the icon can inherit color via currentColor (header/footer render it
 // differently depending on scroll/theme state). See Skeleton-Build-Spec.md §6.
-export const SOCIAL_ICON_KEYS = ["linkedin", "facebook", "x", "instagram", "tiktok", "google"] as const;
+export const SOCIAL_ICON_KEYS = ["linkedin", "facebook", "x", "instagram", "tiktok", "google", "yelp"] as const;
 export type SocialIconKey = (typeof SOCIAL_ICON_KEYS)[number];
 
 const socialLinks = defineCollection({

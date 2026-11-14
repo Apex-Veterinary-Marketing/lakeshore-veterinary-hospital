@@ -76,36 +76,45 @@ export interface SiteInfo {
   businessSchemaType?: string | string[];
 }
 
-// Placeholder example data — replace during client intake. Kept non-empty
-// so components/pages have something real to render while the skeleton is
-// being built and reviewed.
+// Lakeshore Veterinary Hospital — values from the live Webflow site
+// (lakeshorevetandpetlodge.com, site 5fc2eb7d2a3ba613a720388b). That 2020 site
+// has no Practice Information CMS collection, so everything here was read from
+// its pages (header, location section, footer, review popup).
 export const siteInfo: SiteInfo = {
-  practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Main St",
-  addressLine2: "[City, ST 00000]",
-  bookingUrl: "/appointment-request",
-  bookingLabel: "Book Now",
-  cityState: "[City, ST]",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  // Exactly 160 characters — replace during client intake with real copy.
-  footerAbout:
-    "[Practice Name] provides compassionate, high-quality veterinary care for dogs, cats, and other companion animals throughout [City, ST] and the surrounding area.",
-  // Example values — replace during client intake. Kept non-empty (same
-  // reasoning as the other placeholder fields above) so ReputationWidget's
-  // "leave a public review" stage actually has links to render instead of
-  // silently filtering all three out.
-  googleReviewsLink: "https://g.page/r/example/review",
-  facebookReviewsLink: "https://www.facebook.com/example/reviews",
-  yelpReviewLink: "https://www.yelp.com/biz/example",
-  googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
-  googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // proves Header's crossfade renders end-to-end. REPLACE both with the
-  // client's real logo files before launch (same public/ paths, or update
-  // these to point at new ones).
-  logoWhite: "/logo-white.svg",
-  logoColor: "/logo-color.svg",
+  practiceName: "Lakeshore Veterinary Hospital",
+  phoneNumber: "(985) 626-5615",
+  // Every tel: link on the live site dials this number (call tracking).
+  callTrackingNumber: "+19853283302",
+  // Practice email (client instruction, 2026-11-13). The live site publishes no
+  // address; its Webflow forms are mailed here instead (WebflowInteractions.astro).
+  email: "lakeshorevet@rocketmail.com",
+  address: "155 Moores Rd.",
+  addressLine2: "Mandeville, LA 70471",
+  addressLocality: "Mandeville",
+  addressRegion: "LA",
+  postalCode: "70471",
+  addressLink: "https://goo.gl/maps/At9RPQe5cy512ypc6",
+  // Live "Book Appointment" / "Request An Appointment" buttons (PetHealth Network).
+  bookingUrl:
+    "https://www.pethealthnetworkpro.com/communications/public/petowner/#/request-appointment?pid=386d3453-0fbe-4601-a779-6d486b5bf784&tlaeid=29a36708-1890-404e-b5f0-7a85eeb0dc62",
+  bookingLabel: "Book Appointment",
+  cityState: "Mandeville, LA",
+  hours: "<p>Mon &ndash; Fri: 8:00 am &ndash; 5:00 pm<br>Saturday: 8:00 am &ndash; 1:00 pm<br>Sunday: Closed</p>",
+  openingHoursSpecification: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
+    { dayOfWeek: ["Saturday"], opens: "08:00", closes: "13:00" },
+  ],
+  mapEmbedLink:
+    "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d55059.626258649085!2d-90.1219087!3d30.401311!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xdaf62508cc058694!2sLakeshore%20Veterinary%20Hospital%20%26%20Pet%20Lodge!5e0!3m2!1sen!2sgt!4v1606974132078!5m2!1sen!2sgt",
+  // "How did we do?" popup links on the live site.
+  googleReviewsLink: "https://search.google.com/local/writereview?placeid=ChIJX_kUaYBbJ4YR8EkXyzKVD4s",
+  facebookReviewsLink: "https://www.facebook.com/Lakeshorevet",
+  yelpReviewLink:
+    "https://www.yelp.com/writeareview/biz/ATKGLLayM6sWNHuVkq24LA?return_url=%2Fbiz%2FATKGLLayM6sWNHuVkq24LA&source=biz_details_war_button",
+  googleRating: 4.8, // live floating Google badge
+  // Google Place ID used by the live floating reviews badge (vetmarketing googlewidget API).
+  googleWidgetId: "ChIJX_kUaYBbJ4YR8EkXyzKVD4s",
+  url: "https://www.lakeshorevetandpetlodge.com",
+  logoWhite: "/images/site/lakeshore-logo-white.svg",
+  logoColor: "/images/site/lakeshore-logo.svg",
 };

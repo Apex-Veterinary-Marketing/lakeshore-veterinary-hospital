@@ -26,8 +26,11 @@
   font-display: block;
 }
 
-[class^="icon-"],
-[class*=" icon-"] {
+/* :not(.w-icon-dropdown-toggle): the live Webflow nav uses a class named
+   "icon-second-level" on its webflow-icons dropdown arrows, which must keep
+   Webflow's icon font. */
+[class^="icon-"]:not(.w-icon-dropdown-toggle),
+[class*=" icon-"]:not(.w-icon-dropdown-toggle) {
   font-family: "icomoon" !important;
   speak: never;
   font-style: normal;

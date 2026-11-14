@@ -1,21 +1,30 @@
 ---
-// Gets a PageHeaderBanner like every other page (2026-09-08) — not just for
-// consistency, the sitewide header relies on a dark hero/banner behind it
-// to render its default transparent+white-text state legibly; a page with
-// no banner would show transparent-white nav text over a plain white body.
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../components/PageHeaderBanner.astro";
+// 404: exact replica of the live site's not-found page, which is Webflow's
+// built-in error page (no site header/footer, Webflow's own stylesheet and
+// favicon) — served unchanged from public/css/webflow-errors.css.
 ---
 
-<BaseLayout title="Page Not Found" noindex>
-  <PageHeaderBanner heading="404" />
-  <div class="not-found">
-    <p>Sorry, we couldn't find that page.</p>
-    <a href="/">Back to Home</a>
-  </div>
-</BaseLayout>
-
-<style>
-  .not-found { max-width: 32rem; margin-inline: auto; padding: var(--space-2xl) var(--space-md); text-align: center; }
-  .not-found a { color: var(--main); font-weight: 600; }
-</style>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>404 - Page not found</title>
+    <meta content="The page you are looking for doesn't exist or has been moved." name="description" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="robots" content="noindex" />
+    <link href="/css/webflow-errors.css" rel="stylesheet" type="text/css" />
+    <link href="/images/site/favicon_designer.png" rel="shortcut icon" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="utility-wrapper">
+      <div class="utility-container">
+        <div class="text-mono">404</div>
+        <div class="utility-content">
+          <h1>Page not found<br /></h1>
+          <p>The page you are looking for doesn't exist or has been moved.</p>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </body>
+</html>

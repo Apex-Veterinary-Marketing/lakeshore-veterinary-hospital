@@ -1,0 +1,20 @@
+# Real 301s for old lakeshorevetandpetlodge.com (Webflow) URLs, served by
+# Cloudflare Workers static assets. Mirrors `redirects` in astro.config.mjs
+# (which only emits meta-refresh pages) — keep the two in sync.
+/staff/bryli /meet-our-team 301
+/staff/ella /meet-our-team 301
+/staff/caitlin /meet-our-team 301
+/staff/renee /meet-our-team 301
+/staff/lauren /meet-our-team 301
+/staff/katie-landry /meet-our-team 301
+/staff/erica-fielding /meet-our-team 301
+/staff-categories/pet /meet-our-team 301
+/staff-categories/kennel-technicians /meet-our-team 301
+/staff-categories/receptionists /meet-our-team 301
+/staff-categories/veterinary-assistant /meet-our-team 301
+/staff-categories/veterinary-technicians /meet-our-team 301
+/blog-posts/january--5-winter-care-tips-to-keep-your-pets-safe-and-comfortable /blog-posts/january-5-winter-care-tips-to-keep-your-pets-safe-and-comfortable 301
+/blog-posts/january--common-pet-poisons-to-avoid-protect-your-pets /blog-posts/january-common-pet-poisons-to-avoid-protect-your-pets 301
+/old-home / 301
+/home-copy / 301
+/surgery/orthopedic-surgery /surgery/pet-fho-surgery-in-mandeville 301

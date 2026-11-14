@@ -83,13 +83,15 @@ export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, an
 }
 
 /** Breadcrumb names (and targets, for segments with no page of their own) per URL segment. */
-const SEGMENTS: Record<string, { name: string; href?: string }> = {
-  services: { name: "Services" },
-  "services-categories": { name: "Services", href: "/services" },
-  [BLOG_BASE.slice(1)]: { name: "Blog" },
-  "blog-categories": { name: "Blog", href: BLOG_BASE },
-  doctors: { name: "Meet the Team", href: "/meet-the-team" },
-  staff: { name: "Meet the Team", href: "/meet-the-team" },
+const SEGMENTS: Record<string, { name: string; href?: string; skip?: boolean }> = {
+  // Lakeshore (Webflow replica): /services, /surgery and /services/dental-care
+  // are URL folders with no page of their own on the live site, so they are
+  // left out of the trail rather than linked to a 404.
+  services: { name: "Services", skip: true },
+  surgery: { name: "Surgery", skip: true },
+  "dental-care": { name: "Dental Care", skip: true },
+  [BLOG_BASE.slice(1)]: { name: "Our Blog", href: "/blog" },
+  doctors: { name: "Meet Our Team", href: "/meet-our-team" },
 };
 
 export function buildBreadcrumb(pathname: string, pageName: string, origin: URL) {
@@ -100,6 +102,7 @@ export function buildBreadcrumb(pathname: string, pageName: string, origin: URL)
     const last = i === segments.length - 1;
     const path = "/" + segments.slice(0, i + 1).join("/");
     const known = SEGMENTS[seg];
+    if (!last && known?.skip) return;
     items.push({
       name: last ? pageName : known?.name || seg,
       url: new URL(!last && known?.href ? known.href : path, origin).href,

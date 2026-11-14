@@ -1,99 +1,403 @@
 ---
-// Homepage. Not grounded in a staged real-markup reference (the V2
-// homepage export wasn't part of the files read for this build) — section
-// choice/order is a reasonable generic default (Hero → About Us → featured
-// services → Why Choose Us → testimonials → CTA → location), easy to
-// reorder per client. About Us added 2026-09-08, directly beneath Hero
-// per direct instruction. ReviewsBand no longer lives here — it's mounted
-// site-wide via Footer.astro (also 2026-09-08). Testimonials are
-// CMS-powered (testimonials collection, also 2026-09-08) rather than a
-// hardcoded prop array. See Skeleton-Build-Spec.md §5/§6.
+// Homepage: exact replica of the live lakeshorevetandpetlodge.com homepage
+// (Webflow). Section order and markup follow the live page 1:1 (class names are
+// the Webflow ones; styles in src/styles/site.css):
+//   offer banner → hero (slider on phone/tablet, two hover columns on desktop) →
+//   intro heading → rescue banner → "What makes us different" → (hidden team
+//   grid, kept as on live) → HomeVet → Dr. Wheeler → featured services →
+//   reviews slider → location + map → established badges.
+// Sliders run on the shared w-slider runtime (WebflowInteractions.astro).
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
-import Section from "../components/Section.astro";
-import ServiceGrid from "../components/ServiceGrid.astro";
-import FeatureSplit from "../components/FeatureSplit.astro";
-import TestimonialSlider from "../components/TestimonialSlider.astro";
-import CtaBand from "../components/CtaBand.astro";
-import LocationSection from "../components/LocationSection.astro";
-import BeforeYourVisit from "../components/BeforeYourVisit.astro";
-import { getFeaturedServices } from "../lib/data/services";
+import WfLocationSection from "../components/WfLocationSection.astro";
 import { getSiteInfo } from "../lib/data/site";
-import { getAllTestimonials } from "../lib/data/testimonials";
-import { visitTips } from "../data/visit-tips";
-import bannerGeneric from "../assets/banner-generic.png";
 
 const site = await getSiteInfo();
-const featuredServices = await getFeaturedServices();
-const testimonials = await getAllTestimonials();
 ---
 
-<BaseLayout title={`${site.practiceName} | Veterinary Care`} titleTemplate="full" description={`Compassionate veterinary care from ${site.practiceName}.`}>
-  <Hero
-    eyebrow="Welcome to"
-    heading={site.practiceName}
-    subheading="Compassionate, comprehensive care for every stage of your pet's life."
-    ctaText={site.bookingLabel || "Book Now"}
-    ctaHref={site.bookingUrl || "/contact-us"}
-    secondaryCtaText="Our Services"
-    secondaryCtaHref="/services"
-    image={bannerGeneric}
-  />
-
-  <div data-reveal>
-    <FeatureSplit heading="About Us" ctaText="Meet the Team" ctaHref="/meet-the-team">
-      <p>A short introduction to the practice goes here — replace with real client copy about who you are, how long you've served the area, and what pet owners can expect.</p>
-    </FeatureSplit>
-  </div>
-
-  {featuredServices.length > 0 && (
-    <div data-reveal>
-      <Section tone="soft">
-        <h2 class="home-heading">Our Services</h2>
-        <ServiceGrid services={featuredServices} />
-      </Section>
-    </div>
-  )}
-
-  <div data-reveal>
-    <FeatureSplit heading="Why Choose Us" ctaText="Our Services" ctaHref="/services" reverse>
-      <p>A short paragraph about the practice's approach to care goes here — replace with real client copy.</p>
-    </FeatureSplit>
-  </div>
-
-  <div data-reveal>
-    <Section tone="soft">
-      <BeforeYourVisit tips={visitTips} />
-    </Section>
-  </div>
-
-  <div data-reveal>
-    {/* dark tone, added with Section (2026-09-21) — proves the tone system's
-       heading/link contrast fix on a real page; also closes a real gap this
-       block had (every other home section has an intro heading, this
-       didn't). "alt" tone is Section's other dark option, meant for a
-       section with a real background image behind it — nothing on this
-       page needs that yet (see Plan.md item A4), so it isn't demoed here. */}
-    <Section tone="dark">
-      <h2 class="home-heading">What Our Clients Say</h2>
-      <TestimonialSlider
-        testimonials={testimonials.map((t) => ({
-          name: t.data.name,
-          testimonial: t.data.testimonial,
-          image: t.data.image,
-          imageAltText: t.data.imageAltText,
-        }))}
-      />
-    </Section>
-  </div>
-
-  <CtaBand heading="Ready to schedule a visit?" />
-
-  <div data-reveal>
-    <LocationSection />
-  </div>
+<BaseLayout
+  title="Home"
+  titleTemplate="full"
+  description={`Did You Search For "Vet Near Me"? We've Got You Covered. Lakeshore Veterinary Hospital Has Quality Vet Care In Mandeville. Locally Owned & Operated for 40 Years`}
+>
+<div class="main-wrapper">
+<div class="color-banner red">
+<div class="container w-container">
+<div class="color-banner-large-text">New here? Enjoy 50% Off Your First Exam!</div>
+</div>
+</div>
+<div data-delay="4000" data-animation="slide" class="slider hp w-slider" data-slider data-autoplay="true" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="500" data-infinite="true">
+<div class="mask w-slider-mask">
+<div class="w-slide">
+<div class="home-hero-column-copy25">
+<div class="home-hero-block-overlay">
+</div>
+<div class="home-hero-content">
+<h1 class="home-hero-heading">
+<span class="hero-title-span-copy">Locally Owned</span>
+</h1>
+<img src="/images/site/lakeshore-logo-white.svg" loading="lazy" alt="Lakeshore Veterinary Hospital Logo" class="home-hero-logo" />
+<h1 class="home-hero-heading hp">
+<span class="hero-title-span">Your Top-Rated</span> Veterinary Practice In Mandeville</h1>
+<div class="home-hero-tagline">Pets Trust Us, Owners Love Us</div>
+<a href={site.bookingUrl} target="_blank" class="button-white-outline hero-cta-button w-button">Request An Appointment</a>
+</div>
+</div>
+</div>
+<div class="slide w-slide">
+<div class="home-hero-column home-hero-column-2-copy-copy">
+<div class="home-hero-block-overlay home-hero-block-overlay-2">
+</div>
+<div class="home-hero-content">
+<img src="/images/site/homvet-logo-new-white.svg" loading="lazy" alt="HomeVet - From Our Door Yours" class="home-hero-logo-copy" />
+<h1 class="home-hero-heading">
+<span class="hero-title-span">Our In-Home</span> Veterinary Service</h1>
+<div class="home-hero-tagline">From Our Door To Yours</div>
+<a href="/homevet-services" class="button-white-outline hero-cta-button hero-cta-button-2 w-button">Learn About Our In-Home Services</a>
+</div>
+</div>
+</div>
+</div>
+<div class="left-arrow w-slider-arrow-left">
+<div class="w-icon-slider-left">
+</div>
+</div>
+<div class="right-arrow w-slider-arrow-right">
+<div class="w-icon-slider-right">
+</div>
+</div>
+<div class="slide-nav w-slider-nav w-round w-num">
+</div>
+</div>
+<div class="home-hero desktop">
+<div class="home-hero-column">
+<div class="home-hero-block-overlay">
+</div>
+<div class="home-hero-content">
+<img src="/images/site/lakeshore-logo-white.svg" loading="lazy" alt="Lakeshore Veterinary Hospital Logo" class="home-hero-logo" />
+<h1 class="home-hero-heading">
+<span class="hero-title-span">Your Top-Rated</span> Veterinary Practice In Mandeville</h1>
+<div class="home-hero-tagline">Pets Trust Us, Owners Love Us</div>
+<a href={site.bookingUrl} target="_blank" class="button-white-outline hero-cta-button w-button">Request An Appointment</a>
+</div>
+</div>
+<div class="home-hero-column home-hero-column-2">
+<div class="home-hero-block-overlay home-hero-block-overlay-2">
+</div>
+<div class="home-hero-content">
+<img src="/images/site/homvet-logo-new-white.svg" loading="lazy" alt="HomeVet - From Our Door Yours" class="home-hero-logo" />
+<h1 class="home-hero-heading">
+<span class="hero-title-span">Our In-Home</span> Veterinary Service</h1>
+<div class="home-hero-tagline">From Our Door To Yours</div>
+<a href="/homevet-services" class="button-white-outline hero-cta-button hero-cta-button-2 w-button">Learn About Our In-Home Services</a>
+</div>
+</div>
+</div>
+<div class="container-2 w-container">
+<h2 class="heading">Your top rated locally owned clinic and operating for over 40 years</h2>
+</div>
+<div class="color-banner">
+<div class="container w-container">
+<div class="color-banner-large-text">We&#x27;re committed to our Community and<br /> Proudly Support <a href="#" class="color-banner-link">Once upon a Tail Rescue</a>
+</div>
+<div class="cta-wrapper">
+<a href="/our-rescue-support" class="button-white-outline w-button">LearN more</a>
+</div>
+</div>
+</div>
+<div class="general-section">
+<div class="container narrow-container w-container">
+<h2 class="section-title section-title-blue section-title-center">
+<span class="section-title-small">What makes us different</span>What makes us different is our personalized approach to patient care and understanding the needs of both our clients and our patients</h2>
+<img src="/images/site/lakeshore-outside-clinic1.jpg" loading="lazy" alt="" class="team-photo" />
+<div class="cta-wrapper cta-wrapper-center">
+<a href="/meet-our-team" class="button w-button">Learn more</a>
+</div>
+</div>
+</div>
+<div class="general-section display-none">
+<div class="container narrow-container w-container">
+<h2 class="section-title section-title-blue section-title-center">
+<span class="section-title-small">check out</span> Our Team</h2>
+<div class="gallery-grid">
+<div class="gallery-grid-box">
+<div class="gallery-grid-image main-1">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+<div class="gallery-grid-box">
+<div class="gallery-grid-image main-2">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+<div class="gallery-grid-box w-node-d12b949f-86de-1914-1c23-cc8c37ef1a69-37ef1a48">
+<div class="gallery-grid-image main-3">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+<div class="gallery-grid-box">
+<div class="gallery-grid-image main-4">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+<div class="gallery-grid-box">
+<div class="gallery-grid-image main-5">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+<div class="gallery-grid-box">
+<div class="gallery-grid-image main-6">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+<div class="gallery-grid-box">
+<div class="gallery-grid-image main-7">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+<div class="gallery-grid-box">
+<div class="gallery-grid-image main-8">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+<div class="gallery-grid-box">
+<div class="gallery-grid-image main-9">
+</div>
+<div class="gallery-overlay">
+<div>Text</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="feature-section" class="general-section">
+<div class="container narrow-container w-container">
+<div class="flex-container">
+<div class="feature-image-mask homevet-logo">
+<img src="/images/site/homvet-logo-new.svg" alt="HomeVet - From Our Door Yours" class="feature-image logo-image" />
+</div>
+<div class="homevet-content">
+<h2 class="section-title section-title-blue">Our In-Home Veterinary Service<br />
+<span class="section-title-small">From Our Door To Yours</span>
+</h2>
+<div class="section-tagline">Our veterinary team provides extensive in-home vet services in Mandeville and the greater New Orleans metro area for clients who have pets that are too big to transport, have a fear of a vet office, or need a procedure that is better done at home. Find out how we can help your pet at home.</div>
+<div class="cta-wrapper">
+<a href="/homevet-services" class="button w-button">Learn More</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="general-section">
+<div class="container narrow-container w-container">
+<img src="/images/site/Dr-Wheeler-headshot.png" loading="lazy" alt="" class="image" />
+<h2 class="section-title section-title-blue">
+<span class="section-title-small">Meet</span>Dr. Wheeler</h2>
+<div class="page-rich-text w-richtext">
+<p>Dr. Wheeler’s veterinary areas of interest include dermatology and internal medicine. She has four rescue cats and two rescue dogs - you can find her enjoying beautiful City Park in New Orleans with her pups. In her spare time she also loves reading, hot yoga, and cycling.</p>
+<p>When you bring your pet to Dr. Wheeler, rest assured they are in the capable hands of a compassionate and knowledgeable professional.</p>
+<p>
+<br />
+</p>
+<p>
+<br />
+</p>
+</div>
+<div class="cta-wrapper">
+<a href="/meet-our-team" class="button w-button">Learn More</a>
+</div>
+</div>
+</div>
+<div>
+<div class="general-section">
+<div class="background-image-section background-image-section-1">
+<div class="container narrow-container w-container">
+<div class="services-flex-container">
+<div class="featured-service-box">
+<img src="/images/site/icons-concierge.png" loading="lazy" alt="" class="featured-service-box-icon" />
+<h2 class="featured-service-box-title">At home <span class="featured-service-title-span">concierge service</span>
+</h2>
+<div class="featured-service-box-text">HomeVet allows for our staff to provide in-home vet services in Mandeville to our clients. From helping transport larger animals to treating those animals at home, we&#x27;ve got you covered.</div>
+<div class="cta-wrapper">
+<a href="/homevet-services" class="button button-block w-button">Learn More</a>
+</div>
+</div>
+<div class="featured-service-box">
+<img src="/images/site/icons-dental-cleaning.png" loading="lazy" alt="" class="featured-service-box-icon" />
+<h2 class="featured-service-box-title">Dental <span class="featured-service-title-span">Cleanings</span>
+</h2>
+<div class="featured-service-box-text">Whether your pet needs a dental cleaning and polishing or a tooth extracted, we offer the most up-to-date dental services including dental radiographs. Call us today to learn more about our dental care in Mandeville.</div>
+<div class="cta-wrapper">
+<a href="/services/dental-care/dental-cleanings-in-mandeville" class="button button-block w-button">Learn More</a>
+</div>
+</div>
+<div class="featured-service-box">
+<img src="/images/site/icons-spayneuter.png" loading="lazy" alt="" class="featured-service-box-icon" />
+<h2 class="featured-service-box-title">Spay and <span class="featured-service-title-span">Neuter</span>
+</h2>
+<div class="featured-service-box-text">At Lakeshore Veterinary Hospital, we understand the importance of spaying &amp; neutering in Mandeville. We offer affordable spay &amp; neuter procedures to our clients for their dogs or cats. </div>
+<div class="cta-wrapper">
+<a href="/surgery/spay-neuter-in-mandeville" class="button button-block w-button">Learn More</a>
+</div>
+</div>
+<div class="featured-service-box">
+<img src="/images/site/icons-vaccinations.png" loading="lazy" alt="" class="featured-service-box-icon" />
+<h2 class="featured-service-box-title">Vaccinations <span class="featured-service-title-span"> </span>
+</h2>
+<div class="featured-service-box-text">Our veterinarians in Mandeville are gentle and friendly, our staff is welcoming and accommodating, and we offer a variety of vaccination options for our clients&#x27; pets . Vaccinations keep your fur babies healthy by drastically reducing the risk of contracting preventable diseases.</div>
+<div class="cta-wrapper">
+<a href="/services/pet-vaccinations-in-mandeville" class="button button-block w-button">Learn More</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reviews">
+<div class="general-section">
+<div class="container narrow-container w-container">
+<h2 class="section-title section-title-blue section-title-center">
+<span class="section-title-small">READ what your neighbors are saying</span> our patient reviews</h2>
+<div data-delay="4000" data-animation="slide" class="reviews-slider w-slider" data-slider data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="500" data-infinite="true">
+<div class="reviews-slider-mask w-slider-mask">
+<div class="reviews-slide w-slide">
+<div class="reviews-slide-wrapper">
+<div class="reviews-data">
+<img src="/images/site/user.svg" alt="" class="reviews-image" />
+<div class="reviews-rating-wrapper">
+<img src="/images/site/google-icon.png" alt="Google" class="reviews-icon" />
+<img src="/images/site/five-stars.svg" alt="" class="reviews-stars" />
+</div>
+</div>
+<div class="reviews-text">
+<h3 class="reviews-author">Shannon Ochoa</h3>
+<div class="reviews-text-block">Loves these people. They take great care of my Pup. Had to leave her for a few days and she was well cared for. They remember my dog more than me and I am fine with that. I drive 20 miles to give my Sephira the care from the place I adopted her from.</div>
+</div>
+</div>
+</div>
+<div class="reviews-slide w-slide">
+<div class="reviews-slide-wrapper">
+<div class="reviews-data">
+<img src="/images/site/user.svg" alt="" class="reviews-image" />
+<div class="reviews-rating-wrapper">
+<img src="/images/site/google-icon.png" alt="Google" class="reviews-icon" />
+<img src="/images/site/five-stars.svg" alt="" class="reviews-stars" />
+</div>
+</div>
+<div class="reviews-text">
+<h3 class="reviews-author">Shanna Cook</h3>
+<div class="reviews-text-block">Lakeshore Veterinary Hospital is the place for you if you want your pet to have the best possible care and get a lot of love in the process. This staff takes such good care of our little ones and treats them like their own.  We know that we can trust Lakeshore Veterinary Hospital. We are so grateful to all of the staff for everything that has done for us. Thank you!</div>
+</div>
+</div>
+</div>
+<div class="reviews-slide w-slide">
+<div class="reviews-slide-wrapper">
+<div class="reviews-data">
+<img src="/images/site/user.svg" alt="" class="reviews-image" />
+<div class="reviews-rating-wrapper">
+<img src="/images/site/google-icon.png" alt="Google" class="reviews-icon" />
+<img src="/images/site/five-stars.svg" alt="" class="reviews-stars" />
+</div>
+</div>
+<div class="reviews-text">
+<h3 class="reviews-author">Philip Abshire</h3>
+<div class="reviews-text-block">It was not a good day for us we were putting  our 18 year old dog down. Everyone  there was good to us even put a flower on the casket I thought that was a nice touch.  THANKS</div>
+</div>
+</div>
+</div>
+<div class="reviews-slide w-slide">
+<div class="reviews-slide-wrapper">
+<div class="reviews-data">
+<img src="/images/site/user.svg" alt="" class="reviews-image" />
+<div class="reviews-rating-wrapper">
+<img src="/images/site/google-icon.png" alt="Google" class="reviews-icon" />
+<img src="/images/site/five-stars.svg" alt="" class="reviews-stars" />
+</div>
+</div>
+<div class="reviews-text">
+<h3 class="reviews-author">Gloria George</h3>
+<div class="reviews-text-block">I have 3 dogs and a parrot. I was told about Dr. Capone many years ago went I was looking for an avian dr. for my parrot.  I took my parrot and Dr. Capone helped her. I have been taking all my pet since. My little dog Meme ruptured her knee and it was so bad he had to preform 3 procedures to correct it in the one operation. She is walking on it after just two weeks. He also works with rescues and saves a lot of their lives. Dr. Capone is very kind to the pets and will strive to do everything he can to make them healthy. And his staff is so pleasant and Katy is very knowledgeable and will give very detailed instructions on medications. I thank GOD for letting me Find Dr. Capone at Lakeshore Veterinary Hospital in Mandeville. I live in Slidell and still go there.</div>
+</div>
+</div>
+</div>
+<div class="reviews-slide w-slide">
+<div class="reviews-slide-wrapper">
+<div class="reviews-data">
+<img src="/images/site/user.svg" alt="" class="reviews-image" />
+<div class="reviews-rating-wrapper">
+<img src="/images/site/google-icon.png" alt="Google" class="reviews-icon" />
+<img src="/images/site/five-stars.svg" alt="" class="reviews-stars" />
+</div>
+</div>
+<div class="reviews-text">
+<h3 class="reviews-author">Kyle Primes</h3>
+<div class="reviews-text-block">I adopted my first pet after losing my companion for 8.5 years. The staff have always been extremely friendly and handle her with amazing care. I recently also purchased another pet and they absolutely adore her. This business not only treats you like family, they treat your pets just as if they were their own. I highly recommend this place to everyone I know. Thank you for always being there for our fur babies! (Bella &amp; Sushi).</div>
+</div>
+</div>
+</div>
+<div class="reviews-slide w-slide">
+<div class="reviews-slide-wrapper">
+<div class="reviews-data">
+<img src="/images/site/user.svg" alt="" class="reviews-image" />
+<div class="reviews-rating-wrapper">
+<img src="/images/site/google-icon.png" alt="Google" class="reviews-icon" />
+<img src="/images/site/five-stars.svg" alt="" class="reviews-stars" />
+</div>
+</div>
+<div class="reviews-text">
+<h3 class="reviews-author">Donna Guidry</h3>
+<div class="reviews-text-block">Dr. C was so helpful with my rabbit Princess. She had a tumor that he surgically removed and fixed her too. Couldn&#x27;t have asked for a more compassionate dr. I highly recommend his services!</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reviews-slider-arrow w-slider-arrow-left">
+<div class="w-icon-slider-left">
+</div>
+</div>
+<div class="reviews-slider-arrow w-slider-arrow-right">
+<div class="w-icon-slider-right">
+</div>
+</div>
+<div class="reviews-slider-nav w-slider-nav w-slider-nav-invert w-round">
+</div>
+</div>
+<div class="cta-wrapper cta-wrapper-section">
+<a id="rm" href="#" target="_blank" class="button rm-trigger w-button">Leave a review</a>
+</div>
+</div>
+</div>
+</div>
+<WfLocationSection />
+<div class="established-section">
+<div class="div-block-3">
+<div class="container narrow-container w-container">
+<div class="div-block-2">
+<div class="established-badge" data-ix="spin-cw" data-ix-delay="200" data-ix-offset="20">
+<img src="/images/site/40-seal.svg" loading="lazy" alt="" class="established-badge-icon" />
+</div>
+<img src="/images/site/lovely-pet-portrait-isolated.png" loading="lazy" alt="" class="established-section-image" />
+<div class="established-badge" data-ix="spin-ccw" data-ix-delay="200" data-ix-offset="20">
+<img src="/images/site/established-seal.svg" loading="lazy" alt="" class="established-badge-icon" />
+</div>
+</div>
+</div>
+</div>
+</div></div>
 </BaseLayout>
-
-<style>
-  .home-heading { text-align: center; margin: 0 0 var(--space-lg); }
-</style>

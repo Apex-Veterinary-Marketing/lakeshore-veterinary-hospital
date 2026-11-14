@@ -1,0 +1,70 @@
+---
+// "Keep your pet healthy / Visit our office today" block: exact replica of the
+// live Webflow location section that closes most pages (phone, address, hours,
+// social icons, Google map). Phone text is the display number; the link dials
+// the tracking number.
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<div class="section-location">
+<div class="general-section">
+<div class="container narrow-container w-container">
+<div class="location-flex">
+<div class="location-column">
+<h2 class="section-title section-title-blue">
+<span class="section-title-small">Keep your pet healthy</span>Visit our office today</h2>
+<div class="location-flex-2">
+<div class="location-column-2">
+<a href={tel} class="location-sub-row w-inline-block">
+<div class="location-subtitle">Phone:</div>
+<div>{site.phoneNumber}</div>
+</a>
+<a href={site.addressLink} target="_blank" class="location-sub-row w-inline-block">
+<div class="location-subtitle">Address:</div>
+<div>{site.address} {site.addressLine2}</div>
+</a>
+</div>
+<div class="location-column-2">
+<div class="location-sub-row">
+<div class="location-subtitle">MON - Fri:</div>
+<div>8:00 am - 5:00 pm</div>
+</div>
+<div class="location-sub-row">
+<div class="location-subtitle">Saturday:</div>
+<div>8:00 am - 1:00 pm</div>
+</div>
+<div class="location-sub-row">
+<div class="location-subtitle">sunday:</div>
+<div>Closed</div>
+</div>
+</div>
+</div>
+<div class="social-links social-links-location">
+<a href="https://www.facebook.com/Lakeshorevet/" target="_blank" class="social-link-block w-inline-block">
+<img src="/images/site/icon-social-facebook.svg" loading="lazy" alt="facebook" class="social-icon-image" />
+</a>
+<a href={site.addressLink} target="_blank" class="social-link-block w-inline-block">
+<img src="/images/site/icon-social-google.svg" loading="lazy" alt="google" class="social-icon-image" />
+</a>
+<a href="https://www.yelp.com/biz/lakeshore-veterinary-hospital-and-pet-lodge-mandeville" target="_blank" class="social-link-block w-inline-block">
+<img src="/images/site/icon-social-yelp.svg" loading="lazy" alt="Yelp" class="social-icon-image" />
+</a>
+<a href="https://www.instagram.com/lakeshoreveterinaryhospital/" target="_blank" class="social-link-block w-inline-block">
+<img src="/images/site/icon-social-instagram.svg" loading="lazy" alt="" class="social-icon-image" />
+</a>
+</div>
+</div>
+<div class="location-column location-column-map">
+<div class="map w-embed w-iframe">
+<iframe src={site.mapEmbedLink} width="100%" height="100%" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

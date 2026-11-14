@@ -1,0 +1,25 @@
+---
+// Cherry payment-plan "floating estimator" (live site-wide custom code, footer).
+---
+
+<div id="floatingEstimator"></div>
+<script is:inline>
+  // Live custom code: Cherry payment-plan floating estimator.
+  (function (w, d, s, o, f, js, fjs) {
+    w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments); };
+    (js = d.createElement(s)), (fjs = d.getElementsByTagName(s)[0]);
+    js.id = o; js.src = f; js.async = 1;
+    fjs.parentNode.insertBefore(js, fjs);
+  })(window, document, "script", "_hw", "https://files.withcherry.com/widgets/widget.js");
+  var offsetY = window.innerWidth <= 767 ? "100px" : window.innerWidth <= 991 ? "70px" : "0px";
+  var offsetX = window.innerWidth <= 767 ? "10px" : "-10px";
+  _hw("init", {
+    debug: false,
+    variables: { slug: "lakeshore-veterinary-hospital", name: "Lakeshore Veterinary Hospital", images: [36], customLogo: "", defaultPurchaseAmount: 750, customImage: "", imageCategory: "veterinary", language: "en" },
+    styles: {
+      primaryColor: "#1e4e79", secondaryColor: "#a7c8cd10", fontFamily: "Poppins", headerFontFamily: "Poppins",
+      floatingEstimator: { position: "bottom-right", offset: { x: offsetX, y: offsetY }, zIndex: 9999, ctaFontFamily: "Poppins", bodyFontFamily: "Poppins", ctaColor: "#1e4e79", ctaTextColor: "#FFFFFF" },
+    },
+  }, ["floatingEstimator"]);
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200..900&display=swap" rel="stylesheet" />

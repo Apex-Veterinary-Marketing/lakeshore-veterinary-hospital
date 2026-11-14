@@ -1,0 +1,109 @@
+/*
+ * LAKESHORE VETERINARY HOSPITAL — site stylesheet (Webflow replica).
+ *
+ * This site is an exact replica of the client's live Webflow build
+ * (lakeshorevetandpetlodge.com, a 2020 custom vet template that predates the
+ * agency's V2.5/V3.5 templates). site-webflow.css is that site's own stylesheet
+ * converted to the token contract:
+ *   - every color is a token (the live site's own variables, mirrored in
+ *     tokens.css; other literals = the --wf-* replica tokens)
+ *   - Webflow's #w-node-* grid-placement ids became .w-node-* classes
+ *   - images are self-hosted under /images/site/
+ * Webflow's framework CSS (normalize + .w-* widgets) is vendor code and is
+ * served unchanged from public/css/webflow.css.
+ *
+ * Class names match the Webflow Designer 1:1. Below the import: the live site's
+ * Project Settings → Custom Code and replica-only runtime states.
+ */
+@import "./site-webflow.css";
+
+/* ---------------------------------------------------------------------------
+ * Site-wide custom code (Webflow: Project Settings → Custom Code, head)
+ * ------------------------------------------------------------------------ */
+.page-rt ul {
+  padding-left: 0.5em;
+  list-style: none;
+}
+.page-rt ul li {
+  position: relative;
+  padding-left: 3em;
+  list-style: none;
+  vertical-align: top;
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.page-rt ul li::before {
+  content: url("/images/site/bullet-bone.svg");
+  position: absolute;
+  top: -0.25em;
+  bottom: auto;
+  left: 0;
+  right: auto;
+  font-weight: bold;
+  font-size: 2em;
+  width: 1.1em;
+  height: 1.1em;
+}
+.page-rt ul li:nth-child(odd)::before {
+  content: url("/images/site/bullet-yarn.svg");
+}
+.two-columns-list ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+.two-columns-list ul li {
+  width: 50%;
+}
+
+/* UserWay accessibility button position (live footer custom code). */
+body .uwy.userway_p1 .uai {
+  top: auto !important;
+  right: auto !important;
+  left: 24px !important;
+  bottom: 20px !important;
+}
+body .uwy.userway_p1 .userway_buttons_wrapper {
+  top: auto !important;
+  right: auto !important;
+  left: 3.5em !important;
+  bottom: 0.5em !important;
+}
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+  body .uwy.userway_p1 .userway_buttons_wrapper {
+    top: auto !important;
+    right: 3em !important;
+    left: auto !important;
+    bottom: 10px !important;
+  }
+}
+@media only screen and (min-width: 200px) and (max-width: 767px) {
+  body .uwy.userway_p1 .uai {
+    top: auto !important;
+    right: 20px !important;
+    left: auto !important;
+    bottom: 18px !important;
+  }
+  body .uwy.userway_p1 .userway_buttons_wrapper {
+    top: auto !important;
+    right: -2em !important;
+    left: auto !important;
+    bottom: 10px !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * IX2 states (replaces webflow.js interactions)
+ * ------------------------------------------------------------------------ */
+/* "Home Hero Block" hover: each hero column starts with its color overlay on
+   and its button hidden; hovering the column fades the overlay out and the
+   button in (500ms). Not on phones (≤479px), like the live interaction. */
+@media (min-width: 480px) { /* IX2 event is off at the "tiny" breakpoint */
+  .w-mod-js .home-hero-column .home-hero-block-overlay,
+  .w-mod-js .home-hero-column .button-white-outline {
+    transition: opacity var(--motion-duration-slide) var(--motion-ease-webflow);
+  }
+  .w-mod-js .home-hero-column .home-hero-block-overlay { opacity: 1; }
+  .w-mod-js .home-hero-column .button-white-outline { opacity: 0; }
+  .w-mod-js .home-hero-column:hover .home-hero-block-overlay { opacity: 0; }
+  .w-mod-js .home-hero-column:hover .button-white-outline { opacity: 1; }
+}

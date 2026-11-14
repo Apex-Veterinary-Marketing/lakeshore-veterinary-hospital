@@ -1,0 +1,40 @@
+---
+// Blog post: exact replica of the live Webflow "Blog Posts Template"
+// (/blog-posts/<slug>). Header background = the post thumbnail, date = the
+// Webflow "Date" field (blank when unset, as live), body = the post's rich
+// text verbatim. SEO title/description = Title Tag / Meta Description fields.
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WfLocationSection from "../../components/WfLocationSection.astro";
+import { getAllPosts } from "../../lib/data/blog";
+import { webflowDate } from "../../lib/utils/webflowDate";
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const p = post.data;
+const { Content } = await render(post);
+const date = webflowDate(p.displayDate);
+---
+
+<BaseLayout title={p.titleTag || p.name} titleTemplate="full" navSlide="static" description={p.metaDescription} ogImage={p.postThumbnail} ogType="article">
+<div class="main-wrapper">
+<div style={p.postThumbnail ? `background-image:url("${p.postThumbnail.src}")` : undefined} class="page-header blog-page-header">
+<div class="blog-page-header-overlay"></div>
+<div class="container blog-page-header-container w-container">
+<img src="/images/site/lakeshore-icon-white.svg" loading="lazy" alt="" class="page-header-icon" />
+<h1 class="page-title">{p.name}</h1>
+<div class:list={["blog-date", !date && "w-dyn-bind-empty"]}>{date}</div></div></div>
+<div class="general-section">
+<div class="container narrow-container w-container">
+<div class="blog-page-rt w-richtext"><Content /></div></div></div>
+<div class="general-section">
+<div class="container w-container">
+<div class="cta-wrapper cta-wrapper-center">
+<a href="/blog" class="button button-large w-button">Back to blog</a></div></div></div>
+<WfLocationSection />
+</div>
+</BaseLayout>

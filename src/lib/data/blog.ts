@@ -11,7 +11,7 @@ const showScheduled = import.meta.env.SHOW_SCHEDULED === "1" || process.env.SHOW
 // Public URL of the blog. Storage never moves (src/content/blog, see
 // docs/BLOG-POST-CONTRACT.md); a fork that calls it "Resources" renames
 // src/pages/blog/ AND changes this one constant — every link follows it.
-export const BLOG_BASE = "/blog";
+export const BLOG_BASE = "/blog-posts"; // live Webflow post URLs (the /blog listing page stays at /blog)
 export const postHref = (post: { id: string }) => `${BLOG_BASE}/${post.id}`;
 
 export function isPublished(post: CollectionEntry<"blog">, now = new Date()) {
