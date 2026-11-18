@@ -115,13 +115,17 @@
           shown = true;
           clearTimeout(hideTimer);
           slide.style.display = "flex";
-          slide.style.transitionTimingFunction = "ease-in";
+          slide.style.transitionTimingFunction = "var(--motion-ease-in)";
           requestAnimationFrame(() => { slide.style.opacity = "1"; });
         } else if (!down && shown) {
           shown = false;
-          slide.style.transitionTimingFunction = "";
+          // IX2 Navbar SlideOut runs its 500ms fade and display:none together,
+          // so on live the bar simply disappears.
+          slide.style.transition = "none";
           slide.style.opacity = "0";
-          hideTimer = window.setTimeout(() => { slide.style.display = "none"; }, 500);
+          slide.style.display = "none";
+          void slide.offsetWidth;
+          slide.style.transition = "opacity var(--motion-duration-slide) var(--motion-ease-webflow)";
         }
       }, { passive: true });
     }

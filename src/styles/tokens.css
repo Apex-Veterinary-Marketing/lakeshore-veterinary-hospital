@@ -203,6 +203,11 @@
   --motion-ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06); /* Webflow easeInQuint */
   --motion-ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19); /* Webflow easeInCubic */
   --motion-ease-in-circ: cubic-bezier(0.6, 0.04, 0.98, 0.335); /* Webflow easeInCirc */
+  --motion-ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22); /* Webflow inQuart (IX2 Fade Out) */
+  --motion-ease-in: cubic-bezier(0.42, 0, 1, 1); /* Webflow easeIn */
+  --motion-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1); /* Webflow easeInOut */
+  --motion-ease-linear: linear; /* IX2 actions with no easing set run linear */
+  --motion-duration-jello: 1100ms; /* IX2 Jello: 100ms skew + 1000ms elastic settle */
   --ix-distance: 100px; /* IX2 entrance travel */
 
   /* --- Webflow replica: every other literal color in the live stylesheet --

@@ -96,14 +96,71 @@ body .uwy.userway_p1 .userway_buttons_wrapper {
  * ------------------------------------------------------------------------ */
 /* "Home Hero Block" hover: each hero column starts with its color overlay on
    and its button hidden; hovering the column fades the overlay out and the
-   button in (500ms). Not on phones (≤479px), like the live interaction. */
+   button in (500ms, linear — no easing set on live). Not on phones (≤479px), like the live interaction. */
 @media (min-width: 480px) { /* IX2 event is off at the "tiny" breakpoint */
   .w-mod-js .home-hero-column .home-hero-block-overlay,
   .w-mod-js .home-hero-column .button-white-outline {
-    transition: opacity var(--motion-duration-slide) var(--motion-ease-webflow);
+    transition: opacity var(--motion-duration-slide) var(--motion-ease-linear);
   }
   .w-mod-js .home-hero-column .home-hero-block-overlay { opacity: 1; }
   .w-mod-js .home-hero-column .button-white-outline { opacity: 0; }
   .w-mod-js .home-hero-column:hover .home-hero-block-overlay { opacity: 0; }
   .w-mod-js .home-hero-column:hover .button-white-outline { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Client-requested changes to the replica (not on the live site)
+ * ------------------------------------------------------------------------ */
+/* "How did we do?" popup (2026-11-17): it now holds the taller Gravity Form
+   868, so it gets room above it for the pug and the close button, stays
+   centred (scrolling the overlay, not clipping it, when taller than the
+   window) and is wider. */
+.rm-wrapper.main {
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 7.5em 1em 2.5em;
+}
+.rm-wrapper.main .rm-modal-copy {
+  max-width: 760px;
+  margin: auto;
+}
+@media screen and (max-width: 479px) {
+  .rm-wrapper.main {
+    padding-top: 4.5em;
+  }
+  /* On phones the panel scrolls inside (max-height: 80vh on live); start it at
+     the top so the heading above the taller Gravity Form can be scrolled to
+     instead of being clipped by the centring. */
+  .rm-modal-wrapper-3 {
+    align-items: flex-start;
+  }
+}
+
+/* Wellness Plan tables (2026-11-17): on the live page "Services" and "With
+   Plan" are two separate lists side by side, so each INCLUDED drifts away from
+   its service as the service names wrap. Rebuilt as one grid, a row per
+   service, with the live table's look (header bar, column widths, borders,
+   type). */
+.wellness-table {
+  display: grid;
+  grid-template-columns: 0.25fr 1fr;
+  column-gap: 2px;
+  font-size: 1em;
+  margin-bottom: 10px; /* the **PLUS** bar below has margin-top: -10px */
+}
+.wellness-table-service,
+.wellness-table-plan {
+  color: var(--primary-color);
+  border-bottom: 1px solid var(--wf-00000059);
+  border-left: 1px solid var(--wf-00000057);
+  border-right: 1px solid var(--wf-00000057);
+  padding: 5px 0 5px 20px;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+}
+.wellness-table-plan {
+  justify-content: center;
+  padding-left: 0;
+  font-weight: 700;
 }

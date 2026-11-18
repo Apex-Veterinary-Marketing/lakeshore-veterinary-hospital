@@ -34,25 +34,77 @@ const site = await getSiteInfo();
   .w-mod-js [data-ix="left"]:not(.ix-in) { transform: translate3d(calc(-1 * var(--ix-distance)), 0, 0); }
   .w-mod-js [data-ix="right"]:not(.ix-in) { transform: translate3d(var(--ix-distance), 0, 0); }
   .w-mod-js [data-ix="shrink"]:not(.ix-in) { transform: scale(1.25); }
-  .w-mod-js [data-ix="spin-cw"]:not(.ix-in) { transform: rotate(-90deg); }
-  .w-mod-js [data-ix="spin-ccw"]:not(.ix-in) { transform: rotate(90deg); }
-  .w-mod-js [data-ix="flip"]:not(.ix-in) { transform: perspective(1000px) rotateX(90deg); }
+  /* Webflow presets: Spin In turns 900deg (2.5 turns), Flip In Top starts at rotateX(90deg). */
+  .w-mod-js [data-ix="spin-cw"]:not(.ix-in) { transform: rotate(-900deg); }
+  .w-mod-js [data-ix="spin-ccw"]:not(.ix-in) { transform: rotate(900deg); }
+  .w-mod-js [data-ix="flip"]:not(.ix-in) { transform: rotateX(90deg); }
   /* IX2 "ACC Open": accordion bodies start closed. */
   .w-mod-js .accordion-trigger .accordion-content { display: none; }
   .w-mod-js .accordion-trigger.is-open .accordion-content { display: block; }
-  /* IX2 "Jello" (HomeVet header) and "Fade Out" (HomeVet header fade block). */
-  .ix-jello { animation: wf-jello var(--motion-duration-ix) both; }
+  /* IX2 "Jello" (HomeVet header): skew to -12deg in 100ms (outQuart), then
+     settle back over 1000ms with Webflow's outElastic — keyframes sampled from
+     Webflow's own easing functions. IX2 "Fade Out" (HomeVet header fade
+     block): opacity to 0 over 1000ms, inQuart. */
+  .ix-jello { animation: wf-jello var(--motion-duration-jello) var(--motion-ease-linear) both; }
   @keyframes wf-jello {
-    0%, 11.1%, 100% { transform: none; }
-    22.2% { transform: skewX(-12.5deg) skewY(-12.5deg); }
-    33.3% { transform: skewX(6.25deg) skewY(6.25deg); }
-    44.4% { transform: skewX(-3.125deg) skewY(-3.125deg); }
-    55.5% { transform: skewX(1.5625deg) skewY(1.5625deg); }
-    66.6% { transform: skewX(-0.78125deg) skewY(-0.78125deg); }
-    77.7% { transform: skewX(0.390625deg) skewY(0.390625deg); }
-    88.8% { transform: skewX(-0.1953125deg) skewY(-0.1953125deg); }
+    0% { transform: skew(0.00deg, 0.00deg); }
+    1.82% { transform: skew(-7.08deg, -7.08deg); }
+    3.64% { transform: skew(-10.44deg, -10.44deg); }
+    5.45% { transform: skew(-11.69deg, -11.69deg); }
+    7.27% { transform: skew(-11.98deg, -11.98deg); }
+    9.09% { transform: skew(-12.00deg, -12.00deg); }
+    10.91% { transform: skew(-9.54deg, -9.54deg); }
+    12.73% { transform: skew(-6.09deg, -6.09deg); }
+    14.55% { transform: skew(-2.45deg, -2.45deg); }
+    16.36% { transform: skew(0.72deg, 0.72deg); }
+    18.18% { transform: skew(3.00deg, 3.00deg); }
+    20% { transform: skew(4.23deg, 4.23deg); }
+    21.82% { transform: skew(4.45deg, 4.45deg); }
+    23.64% { transform: skew(3.87deg, 3.87deg); }
+    25.45% { transform: skew(2.79deg, 2.79deg); }
+    27.27% { transform: skew(1.50deg, 1.50deg); }
+    29.09% { transform: skew(0.27deg, 0.27deg); }
+    30.91% { transform: skew(-0.70deg, -0.70deg); }
+    32.73% { transform: skew(-1.32deg, -1.32deg); }
+    34.55% { transform: skew(-1.57deg, -1.57deg); }
+    36.36% { transform: skew(-1.50deg, -1.50deg); }
+    38.18% { transform: skew(-1.19deg, -1.19deg); }
+    40% { transform: skew(-0.76deg, -0.76deg); }
+    41.82% { transform: skew(-0.31deg, -0.31deg); }
+    43.64% { transform: skew(0.09deg, 0.09deg); }
+    45.45% { transform: skew(0.38deg, 0.38deg); }
+    47.27% { transform: skew(0.53deg, 0.53deg); }
+    49.09% { transform: skew(0.56deg, 0.56deg); }
+    50.91% { transform: skew(0.48deg, 0.48deg); }
+    52.73% { transform: skew(0.35deg, 0.35deg); }
+    54.55% { transform: skew(0.19deg, 0.19deg); }
+    56.36% { transform: skew(0.03deg, 0.03deg); }
+    58.18% { transform: skew(-0.09deg, -0.09deg); }
+    60% { transform: skew(-0.17deg, -0.17deg); }
+    61.82% { transform: skew(-0.20deg, -0.20deg); }
+    63.64% { transform: skew(-0.19deg, -0.19deg); }
+    65.45% { transform: skew(-0.15deg, -0.15deg); }
+    67.27% { transform: skew(-0.10deg, -0.10deg); }
+    69.09% { transform: skew(-0.04deg, -0.04deg); }
+    70.91% { transform: skew(0.01deg, 0.01deg); }
+    72.73% { transform: skew(0.05deg, 0.05deg); }
+    74.55% { transform: skew(0.07deg, 0.07deg); }
+    76.36% { transform: skew(0.07deg, 0.07deg); }
+    78.18% { transform: skew(0.06deg, 0.06deg); }
+    80% { transform: skew(0.04deg, 0.04deg); }
+    81.82% { transform: skew(0.02deg, 0.02deg); }
+    83.64% { transform: skew(0.00deg, 0.00deg); }
+    85.45% { transform: skew(-0.01deg, -0.01deg); }
+    87.27% { transform: skew(-0.02deg, -0.02deg); }
+    89.09% { transform: skew(-0.02deg, -0.02deg); }
+    90.91% { transform: skew(-0.02deg, -0.02deg); }
+    92.73% { transform: skew(-0.02deg, -0.02deg); }
+    94.55% { transform: skew(-0.01deg, -0.01deg); }
+    96.36% { transform: skew(-0.00deg, -0.00deg); }
+    98.18% { transform: skew(0.00deg, 0.00deg); }
+    100% { transform: skew(0.00deg, 0.00deg); }
   }
-  .ix-fade-out { transition: opacity var(--motion-duration-ix) var(--motion-ease-out-quart); opacity: 0; }
+  .ix-fade-out { transition: opacity var(--motion-duration-ix) var(--motion-ease-in-quart); opacity: 0; }
   .w-slider[data-slider] .w-slide { transition: transform var(--motion-duration-slide) var(--motion-ease-webflow); }
   .w-slider[data-slider] .w-slide.no-anim { transition: none; }
   @media (prefers-reduced-motion: reduce) {
@@ -286,47 +338,69 @@ const site = await getSiteInfo();
     addEventListener("resize", () => { clearTimeout(rt); rt = window.setTimeout(layout, 100); });
   });
 
-  // "How did we do?" review widget (footer popup and the /howd-we-do page):
-  // IX2 RM Like Select / RM Dislike (panel 1 → review links or feedback form,
-  // the pug changes face), RM Hover / Hover Out (paw grows to 1.1, its three
-  // decorations fly in from 48px below while fading in, 500ms) and RM Social
-  // Hover (platform icon grows to 1.1, 200ms).
+  // "How did we do?" review widget (footer popup and the /howd-we-do page),
+  // timed like the live IX2 actions (no easing set = linear):
+  //   RM Like Select / RM Dislike — panel 1 disappears at once; 200ms later the
+  //     next panel shows (its 500ms fade-in already 40% through) and the pug
+  //     changes face.
+  //   RM Hover — paw scales to 1.1 and its three decorations move in from 48px
+  //     below while fading in (500ms linear); RM Hover Out — decorations fade
+  //     out (500ms easeInOut, staying in place) and the paw scales back (500ms).
+  //   RM Social Hover / Out — platform icon to 1.1 and back (200ms easeInOut).
   document.querySelectorAll<HTMLElement>(".rm-modal-copy").forEach((root) => {
     const panels = [1, 2, 3].map((k) => root.querySelector<HTMLElement>(`.rm-content-3._${k}`)!);
     const pets = { neutral: root.querySelector<HTMLElement>(".rm-pet-2.neutral"), happy: root.querySelector<HTMLElement>(".rm-pet-2.happy"), sad: root.querySelector<HTMLElement>(".rm-pet-2.sad") };
-    const fade = "opacity var(--motion-duration-slide) var(--motion-ease-webflow)";
-    const show = (i: number, pet: keyof typeof pets, instant = false) => {
-      panels.forEach((p, k) => {
-        p.style.transition = instant ? "none" : fade;
-        if (k === i) { p.style.display = "flex"; requestAnimationFrame(() => (p.style.opacity = "1")); }
-        else { p.style.display = "none"; p.style.opacity = "0"; }
-      });
-      (Object.keys(pets) as (keyof typeof pets)[]).forEach((k) => { const el = pets[k]; if (el) el.style.display = k === pet ? "inline-block" : "none"; });
+    let timer = 0;
+    const setPet = (pet: keyof typeof pets) => (Object.keys(pets) as (keyof typeof pets)[]).forEach((k) => { const el = pets[k]; if (el) el.style.display = k === pet ? "inline-block" : "none"; });
+    const reset = () => {
+      clearTimeout(timer);
+      panels.forEach((p, k) => { p.style.transition = "none"; p.style.display = k === 0 ? "flex" : "none"; p.style.opacity = k === 0 ? "1" : "0"; });
+      setPet("neutral");
     };
-    (root as any).__rmReset = () => show(0, "neutral", true);
-    show(0, "neutral", true);
-    root.querySelector(".rm-options-link-block.like")?.addEventListener("click", (e) => { e.preventDefault(); show(1, "happy"); });
-    root.querySelector(".rm-options-link-block.dislike")?.addEventListener("click", (e) => { e.preventDefault(); show(2, "sad"); });
+    const choose = (i: number, pet: keyof typeof pets) => {
+      clearTimeout(timer);
+      panels[0].style.display = "none";
+      panels[0].style.opacity = "0";
+      timer = window.setTimeout(() => {
+        const p = panels[i];
+        p.style.transition = "none";
+        p.style.opacity = "0.4";
+        p.style.display = "flex";
+        void p.offsetWidth;
+        p.style.transition = "opacity 300ms var(--motion-ease-linear)";
+        p.style.opacity = "1";
+        setPet(pet);
+      }, 200);
+    };
+    (root as any).__rmReset = reset;
+    reset();
+    root.querySelector(".rm-options-link-block.like")?.addEventListener("click", (e) => { e.preventDefault(); choose(1, "happy"); });
+    root.querySelector(".rm-options-link-block.dislike")?.addEventListener("click", (e) => { e.preventDefault(); choose(2, "sad"); });
     const from: Record<string, string> = { "rm-option-deco-6": "40px, 48px", "rm-option-deco-2": "0, 48px", "rm-option-deco-7": "-40px, 48px" };
+    const tIn = "transform var(--motion-duration-slide) var(--motion-ease-linear), opacity var(--motion-duration-slide) var(--motion-ease-linear)";
+    const tOut = "transform var(--motion-duration-slide) var(--motion-ease-linear), opacity var(--motion-duration-slide) var(--motion-ease-in-out)";
     root.querySelectorAll<HTMLElement>(".rm-options-link-block").forEach((a) => {
       const paw = a.querySelector<HTMLElement>(".rm-options-image");
       const decos = [...a.querySelectorAll<HTMLElement>("[class^=rm-option-deco-]")];
-      const t = "transform var(--motion-duration-slide) var(--motion-ease-webflow), opacity var(--motion-duration-slide) ease-in-out";
-      const rest = () => decos.forEach((d) => { d.style.transform = `translate3d(${from[d.classList[0]] ?? "0, 48px"}, 0)`; d.style.opacity = "0"; });
-      // IX2 sets the paw's scale inline at load, which (as on live) also cancels
-      // the .rotated class on the Paws Down paw.
-      if (paw) { paw.style.transform = "scale(1)"; paw.style.transition = t; }
-      rest();
-      requestAnimationFrame(() => decos.forEach((d) => (d.style.transition = t)));
-      a.addEventListener("mouseenter", () => { if (paw) paw.style.transform = "scale(1.1)"; decos.forEach((d) => { d.style.transform = "translate3d(0, 0, 0)"; d.style.opacity = "1"; }); });
-      a.addEventListener("mouseleave", () => { if (paw) paw.style.transform = "scale(1)"; decos.forEach((d) => (d.style.opacity = "0")); setTimeout(() => { if (!a.matches(":hover")) rest(); }, 500); });
+      // Initial state (IX2 sets it at load). The inline scale also cancels the
+      // .rotated class on the Paws Down paw, as on live.
+      if (paw) paw.style.transform = "scale(1)";
+      decos.forEach((d) => { d.style.transform = `translate3d(${from[d.classList[0]] ?? "0, 48px"}, 0)`; d.style.opacity = "0"; });
+      a.addEventListener("mouseenter", () => {
+        if (paw) { paw.style.transition = tIn; paw.style.transform = "scale(1.1)"; }
+        decos.forEach((d) => { d.style.transition = tIn; d.style.transform = "translate3d(0, 0, 0)"; d.style.opacity = "1"; });
+      });
+      a.addEventListener("mouseleave", () => {
+        if (paw) { paw.style.transition = tOut; paw.style.transform = "scale(1)"; }
+        decos.forEach((d) => { d.style.transition = tOut; d.style.opacity = "0"; });
+      });
     });
     root.querySelectorAll<HTMLElement>(".rm-social-link-block").forEach((a) => {
       const icon = a.querySelector<HTMLElement>(".rm-social-icon-wrapper");
       if (!icon) return;
-      icon.style.transition = "transform var(--motion-duration-base) ease-in-out";
+      icon.style.transition = "transform var(--motion-duration-base) var(--motion-ease-in-out)";
       a.addEventListener("mouseenter", () => (icon.style.transform = "scale(1.1)"));
-      a.addEventListener("mouseleave", () => (icon.style.transform = ""));
+      a.addEventListener("mouseleave", () => (icon.style.transform = "scale(1)"));
     });
   });
 
@@ -345,10 +419,12 @@ const site = await getSiteInfo();
   // it (IX2 Open Modal Sibling), .cta-homevet-modal opens .modal-wrapper.homevet,
   // .modal-close-button closes every modal (500ms fades).
   {
+    // IX2 Open Modal (Sibling / HomeVet): 500ms linear; Close Modal: 500ms ease.
     const fade = "opacity var(--motion-duration-slide) var(--motion-ease-webflow)";
+    const fadeIn = "opacity var(--motion-duration-slide) var(--motion-ease-linear)";
     const open = (m: HTMLElement | null) => {
       if (!m) return;
-      m.style.transition = fade;
+      m.style.transition = fadeIn;
       m.style.opacity = "0";
       m.style.display = "flex";
       requestAnimationFrame(() => (m.style.opacity = "1"));
