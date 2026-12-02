@@ -82,9 +82,10 @@ export default defineConfig({
     "/staff-categories/veterinary-technicians": "/meet-our-team",
     // Former homepages, in the live sitemap until the client drafted them on
     // 2026-11-13 (now 404 on Webflow).
-    // Webflow slugs with a double hyphen (the blog contract allows single hyphens only).
-    "/blog-posts/january--5-winter-care-tips-to-keep-your-pets-safe-and-comfortable": "/blog-posts/january-5-winter-care-tips-to-keep-your-pets-safe-and-comfortable",
-    "/blog-posts/january--common-pet-poisons-to-avoid-protect-your-pets": "/blog-posts/january-common-pet-poisons-to-avoid-protect-your-pets",
+    // Webflow serves these two posts at double-hyphen slugs (kept via `slug:` in the
+    // post frontmatter); the single-hyphen form, served by earlier clone builds, points there.
+    "/blog-posts/january-5-winter-care-tips-to-keep-your-pets-safe-and-comfortable": "/blog-posts/january--5-winter-care-tips-to-keep-your-pets-safe-and-comfortable",
+    "/blog-posts/january-common-pet-poisons-to-avoid-protect-your-pets": "/blog-posts/january--common-pet-poisons-to-avoid-protect-your-pets",
     // Drafted on Webflow (404 there) but still linked from the HomeVet page's own
     // nav; FHO is the first page under "Orthopedic Surgery" in the main menu.
     "/surgery/orthopedic-surgery": "/surgery/pet-fho-surgery-in-mandeville",

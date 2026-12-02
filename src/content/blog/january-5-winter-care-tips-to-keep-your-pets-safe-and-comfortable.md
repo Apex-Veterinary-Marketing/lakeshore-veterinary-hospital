@@ -1,4 +1,7 @@
 ---
+# Webflow publishes this post at a double-hyphen URL; `slug` keeps it (the file name
+# must use single hyphens, docs/BLOG-POST-CONTRACT.md).
+slug: "january--5-winter-care-tips-to-keep-your-pets-safe-and-comfortable"
 postThumbnail: "../../assets/blog/january-5-winter-care-tips-to-keep-your-pets-safe-and-comfortable.jpg"
 name: "5 Winter Care Tips to Keep Your Pets Safe and Comfortable"
 pubDate: 2024-01-03

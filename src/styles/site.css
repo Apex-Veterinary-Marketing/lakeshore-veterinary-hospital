@@ -164,3 +164,16 @@ body .uwy.userway_p1 .userway_buttons_wrapper {
   padding-left: 0;
   font-weight: 700;
 }
+
+/* ---------------------------------------------------------------------------
+ * Replica-only layout fixes
+ * ------------------------------------------------------------------------ */
+/* Home hero slider: on phones (≤479px) live pushes its arrows 30px outside the
+   slider (.left-arrow/.right-arrow left/right: -30px), so the right arrow ends at
+   ~405px on a 375px phone. Live hides that by disabling zoom in its viewport
+   meta (maximum-scale=1, user-scalable=0); here zoom stays on, so the slider
+   clips its own horizontal overflow instead — the arrows show exactly the part
+   live shows, and the page no longer grows wider than the phone. */
+.slider.w-slider {
+  overflow-x: clip;
+}
