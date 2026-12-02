@@ -91,5 +91,10 @@ export default defineConfig({
     "/surgery/orthopedic-surgery": "/surgery/pet-fho-surgery-in-mandeville",
     "/old-home": "/",
     "/home-copy": "/",
+    "/services/pay-with-cherry": "/pay-with-cherry",
+    "/surgery/howd-we-do": "/howd-we-do",
+    "/surgery/orhopedic-surgery": "/surgery/pet-fho-surgery-in-mandeville",
+    "/pet-lodge": "/pet-boarding",
+    "/old-home-2": "/",
   },
 });
