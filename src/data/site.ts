@@ -114,7 +114,7 @@ export const siteInfo: SiteInfo = {
   googleRating: 4.8, // live floating Google badge
   // Google Place ID used by the live floating reviews badge (vetmarketing googlewidget API).
   googleWidgetId: "ChIJX_kUaYBbJ4YR8EkXyzKVD4s",
-  url: "https://www.lakeshorevetandpetlodge.com",
+  url: "https://lakeshorevetandpetlodge.com",
   logoWhite: "/images/site/lakeshore-logo-white.svg",
   logoColor: "/images/site/lakeshore-logo.svg",
 };
