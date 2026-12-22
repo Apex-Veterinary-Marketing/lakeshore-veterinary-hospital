@@ -177,3 +177,18 @@ body .uwy.userway_p1 .userway_buttons_wrapper {
 .slider.w-slider {
   overflow-x: clip;
 }
+
+/* IAHA "Independent Certified" badge (client request, 2026-12-22): homepage + footer. */
+.iaha-badge {
+  display: block;
+  height: auto;
+}
+.iaha-badge-home {
+  width: 11em;
+  margin: 1em auto 0.5em;
+}
+.iaha-badge-footer {
+  flex: none;
+  width: 8em;
+  margin: 0 1.5em 1em;
+}
